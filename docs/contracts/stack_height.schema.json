@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "Crucible": {
+      "properties": {
+        "tier": {
+          "title": "Tier",
+          "type": "integer"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tier",
+        "polygon",
+        "score"
+      ],
+      "title": "Crucible",
+      "type": "object"
+    },
+    "FrameMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "width",
+        "height",
+        "captured_at"
+      ],
+      "title": "FrameMeta",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "SeatOffset": {
+      "properties": {
+        "u": {
+          "title": "U",
+          "type": "number"
+        },
+        "v": {
+          "title": "V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "u",
+        "v"
+      ],
+      "title": "SeatOffset",
+      "type": "object"
+    },
+    "StackHeightOutput": {
+      "properties": {
+        "crucibles": {
+          "items": {
+            "$ref": "#/$defs/Crucible"
+          },
+          "title": "Crucibles",
+          "type": "array"
+        },
+        "top_edge_y": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Top Edge Y"
+        },
+        "seat_offset_px": {
+          "$ref": "#/$defs/SeatOffset"
+        },
+        "in_view": {
+          "title": "In View",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "crucibles",
+        "top_edge_y",
+        "seat_offset_px",
+        "in_view"
+      ],
+      "title": "StackHeightOutput",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "frame": {
+      "$ref": "#/$defs/FrameMeta"
+    },
+    "inference_ms": {
+      "minimum": 0,
+      "title": "Inference Ms",
+      "type": "number"
+    },
+    "task": {
+      "const": "stack_height",
+      "title": "Task",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/StackHeightOutput"
+    }
+  },
+  "required": [
+    "model",
+    "frame",
+    "inference_ms",
+    "task",
+    "output"
+  ],
+  "title": "StackHeightResult",
+  "type": "object"
+}

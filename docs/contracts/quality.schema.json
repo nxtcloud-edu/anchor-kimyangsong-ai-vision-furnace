@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "Defect": {
+      "properties": {
+        "type": {
+          "enum": [
+            "crack",
+            "stain",
+            "chip",
+            "other"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bbox"
+        }
+      },
+      "required": [
+        "type",
+        "score",
+        "bbox"
+      ],
+      "title": "Defect",
+      "type": "object"
+    },
+    "FrameMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "width",
+        "height",
+        "captured_at"
+      ],
+      "title": "FrameMeta",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "QualityOutput": {
+      "properties": {
+        "target_object_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Object Id"
+        },
+        "defect_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Defect Score",
+          "type": "number"
+        },
+        "defects": {
+          "items": {
+            "$ref": "#/$defs/Defect"
+          },
+          "title": "Defects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "target_object_id",
+        "defect_score",
+        "defects"
+      ],
+      "title": "QualityOutput",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "frame": {
+      "$ref": "#/$defs/FrameMeta"
+    },
+    "inference_ms": {
+      "minimum": 0,
+      "title": "Inference Ms",
+      "type": "number"
+    },
+    "task": {
+      "const": "quality",
+      "title": "Task",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/QualityOutput"
+    }
+  },
+  "required": [
+    "model",
+    "frame",
+    "inference_ms",
+    "task",
+    "output"
+  ],
+  "title": "QualityResult",
+  "type": "object"
+}

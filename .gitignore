@@ -1,2 +1,8 @@
 .superpowers/
 .DS_Store
+.venv/
+__pycache__/
+node_modules/
+frontend/dist/
+*.db
+.pytest_cache/

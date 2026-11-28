@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "DetectedObject": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "single",
+            "bridge",
+            "hand"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "sinter": {
+          "anyOf": [
+            {
+              "enum": [
+                "pre",
+                "post"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sinter"
+        },
+        "bbox": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "sinter",
+        "bbox",
+        "score"
+      ],
+      "title": "DetectedObject",
+      "type": "object"
+    },
+    "DetectionOutput": {
+      "properties": {
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/DetectedObject"
+          },
+          "title": "Objects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objects"
+      ],
+      "title": "DetectionOutput",
+      "type": "object"
+    },
+    "FrameMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "width",
+        "height",
+        "captured_at"
+      ],
+      "title": "FrameMeta",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "frame": {
+      "$ref": "#/$defs/FrameMeta"
+    },
+    "inference_ms": {
+      "minimum": 0,
+      "title": "Inference Ms",
+      "type": "number"
+    },
+    "task": {
+      "const": "detection",
+      "title": "Task",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/DetectionOutput"
+    }
+  },
+  "required": [
+    "model",
+    "frame",
+    "inference_ms",
+    "task",
+    "output"
+  ],
+  "title": "DetectionResult",
+  "type": "object"
+}
