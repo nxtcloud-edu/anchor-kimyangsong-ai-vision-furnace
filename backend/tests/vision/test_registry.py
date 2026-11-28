@@ -19,8 +19,3 @@ def test_build_models_python_spec(store):
 def test_build_models_unknown_spec(store):
     with pytest.raises(ValueError, match="unknown model spec: foo"):
         build_models(VisionConfig(detector="foo"), store)
-
-
-def test_build_models_http_not_implemented(store):
-    with pytest.raises(NotImplementedError):
-        build_models(VisionConfig(quality="http:http://localhost:9000"), store)

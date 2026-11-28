@@ -89,3 +89,27 @@ def test_video_fixture_follows_time(store):
 def test_fixture_without_frames_uses_top_level(store):
     fx = store.get("tray")
     assert fx.at(5.0).detection is fx.detection
+
+
+def test_check_quality_rejects_out_of_roi_defect_bbox():
+    import pytest
+    from dataclasses import replace
+    from app.vision.contracts import Defect, ModelInfo, QualityOutput
+    from tests.vision.conftest import blank_frame
+
+    class Bad:
+        info = ModelInfo(name="bad", version="0")
+
+        def __init__(self, bbox, target=1):
+            self.bbox, self.target = bbox, target
+
+        def classify(self, roi):
+            return QualityOutput(target_object_id=self.target, defect_score=0.5,
+                                 defects=[Defect(type="crack", score=0.5, bbox=self.bbox)])
+
+    roi = replace(blank_frame(w=20, h=10), roi_of=1)
+    check_quality(Bad((1, 1, 5, 5)), roi)
+    with pytest.raises(AssertionError):
+        check_quality(Bad((1, 1, 25, 5)), roi)
+    with pytest.raises(AssertionError):
+        check_quality(Bad((1, 1, 5, 5), target=2), roi)

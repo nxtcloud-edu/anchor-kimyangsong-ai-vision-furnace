@@ -3,6 +3,11 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel
 
+from app.vision.adapters.http import (
+    HttpDetector,
+    HttpQualityClassifier,
+    HttpStackHeightEstimator,
+)
 from app.vision.adapters.mock import (
     MockDetector,
     MockQualityClassifier,
@@ -32,13 +37,19 @@ _MOCKS = {
     "stack_height": MockStackHeightEstimator,
 }
 
+_HTTP = {
+    "detector": HttpDetector,
+    "quality": HttpQualityClassifier,
+    "stack_height": HttpStackHeightEstimator,
+}
+
 
 def _build(slot: str, spec: str, cfg: VisionConfig, store: FixtureStore):
     kwargs = cfg.options.get(slot, {})
     if spec == "mock":
         return _MOCKS[slot](store, **kwargs)
     if spec.startswith("http:"):
-        raise NotImplementedError("http model adapters are not available yet")
+        return _HTTP[slot](spec[len("http:"):], **kwargs)
     if spec.startswith("python:"):
         module, sep, attr = spec[len("python:"):].partition(":")
         if sep and module and attr:
