@@ -1,0 +1,84 @@
+/* Refs 001/003: panel y 255–785; metric cards y 373–670; start button y 685–765. */
+.process {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 20px;
+}
+.process__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 98px;
+}
+.process__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 760;
+  line-height: 40px;
+}
+.process__desc {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 24px;
+}
+.process__badge {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 700;
+}
+.process__metrics {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.process__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+  background: #121821;
+}
+.process__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 24px;
+}
+.process__metric:nth-child(2) .process__unit {
+  font-size: 74px;
+}
+.process__value {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: baseline;
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 100px;
+  letter-spacing: -1px;
+}
+.process__unit {
+  font-size: 70px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.process__action.btn {
+  flex: none;
+  height: 80px;
+  min-height: 0;
+  margin-top: 15px;
+  font-size: 24px;
+  font-weight: 700;
+}

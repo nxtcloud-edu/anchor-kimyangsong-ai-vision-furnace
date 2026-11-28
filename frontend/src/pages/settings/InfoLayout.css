@@ -1,0 +1,117 @@
+/* Refs 007/009: panel y 255–785; table card x 43–750, side card x 766–1237. */
+.info {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 707fr 471fr;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.info__table,
+.info__side {
+  min-height: 0;
+  background: #121821;
+}
+.info__table {
+  padding: 20px 24px 0;
+}
+.info__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 44px;
+}
+.info__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 760;
+  line-height: 40px;
+}
+.info__badge {
+  padding: 13px 16px;
+  border: 1px solid #1f8f6c;
+  border-radius: 8px;
+  background: #11291f;
+  color: var(--ok);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+}
+.info__desc {
+  margin: 11px 0 17px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 20px;
+}
+.info__rows {
+  margin: 0;
+}
+.info__rows div {
+  display: grid;
+  grid-template-columns: 263px 1fr;
+  align-items: center;
+  min-height: 61px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+}
+.info__rows dt {
+  color: var(--muted);
+}
+.info__rows dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+}
+.info__side {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 0;
+}
+.info__icon {
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #0f2227;
+  color: var(--accent);
+}
+.info__sidetitle {
+  margin: 41px 0 0;
+  font-size: 26px;
+  font-weight: 760;
+  line-height: 30px;
+}
+.info__sidedesc {
+  margin: 43px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 26px;
+}
+.info__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-bottom: 22px;
+}
+.info__actions .btn {
+  height: 72px;
+  min-height: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.info__actions .btn:not(.btn--primary) {
+  height: 71px;
+  background: var(--card);
+}
+.info__glyph {
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+}
+.info--tall {
+  padding-bottom: 10px;
+}

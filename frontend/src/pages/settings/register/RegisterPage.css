@@ -1,0 +1,92 @@
+/* Ref 008: QR card x 43–501, form card x 520–1237. */
+.reg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 458px 1fr;
+  gap: 19px;
+  padding: 20px 24px;
+}
+.reg__qr,
+.reg__form {
+  background: #121821;
+  min-height: 0;
+}
+.reg__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 63px 19px 0;
+}
+.reg__code {
+  padding: 8px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+  line-height: 0;
+}
+.reg__title {
+  margin: 20px 0 0;
+  font-size: 26px;
+  font-weight: 760;
+  line-height: 36px;
+}
+.reg__desc {
+  margin: 14px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 19.5px;
+  line-height: 31px;
+  text-align: center;
+  word-break: break-all;
+}
+.reg__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: min-content;
+  column-gap: 21px;
+  align-content: start;
+  padding: 65px 26px 0 26px;
+}
+.reg__form label {
+  display: block;
+  margin-bottom: 0;
+}
+.reg__form label span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.reg__form input {
+  display: block;
+  width: 100%;
+  height: 70px;
+  margin-bottom: 21px;
+  padding: 0 20px;
+  border: 1px solid var(--border-tab);
+  border-radius: 10px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+}
+.reg__form input::placeholder {
+  color: #6f7c89;
+}
+.reg__note {
+  grid-column: 1 / -1;
+  margin: -5px 0 21px;
+  color: #6f8394;
+  font-size: 15px;
+}
+.reg__btn.btn {
+  grid-column: 1;
+  width: 234px;
+  height: 76px;
+  min-height: 0;
+  font-size: 24px;
+  font-weight: 700;
+}

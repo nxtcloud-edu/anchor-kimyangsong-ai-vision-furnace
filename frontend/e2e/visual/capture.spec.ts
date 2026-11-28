@@ -18,7 +18,7 @@ type Furnace = { status: string; stage_index: number; temp_c: number }
 async function open(page: Page, path: string) {
   await page.clock.setFixedTime(REF_TIME)
   await page.goto(path)
-  await expect(page.getByText('연결됨')).toBeVisible()
+  await expect(page.getByText('연결됨', { exact: true }).first()).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
 }
 
@@ -251,6 +251,27 @@ test('011 safe mode', async ({ page }) => {
   await expect(page.getByRole('button', { name: '30분' })).toHaveAttribute('aria-pressed', 'true')
   await capture(page, '011')
 })
+
+// ── 공정·시스템 (001, 003, 016, 013, 007, 008, 009) ───────────────────────
+for (const [num, path, heading, ready] of [
+  ['001', 'cleaning', '가마청소', '가마청소 시작'],
+  ['003', 'vacuum', '진공 테스트', '진공 테스트 시작'],
+  ['016', 'system', '시스템 환경설정', 'USB 스케줄 가져오기'],
+  ['013', 'network', '네트워크 설정', '네트워크 다시 검색'],
+  ['007', 'device', '장치 정보', 'IP 주소 복사'],
+  ['008', 'register', '제품 등록', '제품 등록'],
+  ['009', 'update', '소프트웨어 업데이트', '온라인 업데이트 확인'],
+] as const) {
+  test(`${num} ${path}`, async ({ page }) => {
+    await openWithTemp(page, `/settings/${path}`)
+    await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible()
+    await expect(page.getByRole('button', { name: ready, exact: true }).first()).toBeVisible()
+    if (path === 'device') await expect(page.getByText('AVX-2026-0001').first()).toBeVisible()
+    if (path === 'network') await expect(page.getByText('Free_WiFi')).toBeVisible()
+    if (path === 'update') await expect(page.getByText('2.2.0')).toBeVisible()
+    await capture(page, num)
+  })
+}
 
 // Shared components placed at reference coordinates (dev-only /__gallery fixture).
 test('gallery: stepper, buttons, toggles (vs 002 / 013 / 016)', async ({ page }) => {

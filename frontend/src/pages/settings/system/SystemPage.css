@@ -1,0 +1,233 @@
+/* Ref 016 (tall header): body from y 270; left column x 18–698, right card x 713–1262. */
+.sys {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 680px 1fr;
+  gap: 15px;
+}
+.sys__col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 0;
+}
+.sys__lang {
+  flex: none;
+  height: 225px;
+  padding: 22px 24px 0;
+}
+.sys__vol {
+  position: relative;
+  flex: 1;
+  padding: 22px 24px 0;
+}
+.sys__h {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 760;
+  line-height: 30px;
+}
+.sys__sub {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 22px;
+}
+.sys__select {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-top: 18px;
+  padding: 0 28px;
+  appearance: none;
+  border: 2px solid var(--border-input);
+  border-radius: 10px;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16' viewBox='0 0 26 16' fill='none' stroke='%23f5f7f9' stroke-width='2.6'%3E%3Cpath d='m3 3 10 10L23 3'/%3E%3C/svg%3E") no-repeat right 24px center;
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+}
+.sys__langs {
+  display: flex;
+  gap: 0;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #7f95a6;
+  font-size: 15px;
+  line-height: 16px;
+}
+.sys__langs li {
+  display: flex;
+  align-items: center;
+}
+.sys__langs li + li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sys__langs li:first-child {
+  color: #9fb0bf;
+}
+.sys__out {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-tab);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.sys__volrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.sys__sqbtn.btn,
+.sys__sqbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  min-height: 0;
+  height: 68px;
+  padding: 0;
+  border: 1px solid var(--border-tab);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 34px;
+  font-weight: 500;
+}
+.sys__sqbtn--icon {
+  color: var(--text);
+}
+.sys__pct {
+  flex: 1;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 50px;
+}
+.sys__volrow .sys__sqbtn.btn:nth-of-type(1) {
+  margin-left: 0;
+}
+.sys__test.btn {
+  width: 193px;
+  height: 68px;
+  min-height: 0;
+  padding: 0;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-left: 0;
+}
+.sys__slider {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 9px 0 0;
+  appearance: none;
+  background: transparent;
+}
+.sys__slider::-webkit-slider-runnable-track {
+  height: 13px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--accent) var(--fill), #5c6772 var(--fill));
+}
+.sys__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  margin-top: -14px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f4f6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.sys__toggles {
+  display: grid;
+  grid-template-columns: 208px 92px auto 1fr;
+  align-items: center;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.sys__toggles span {
+  font-size: 17px;
+  font-weight: 700;
+}
+.sys__toggles span:nth-of-type(2) {
+  margin-left: 32px;
+}
+.sys__toggles .toggle:last-child {
+  justify-self: end;
+}
+
+.sys__usb {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 18px;
+  min-height: 0;
+}
+.sys__usbmid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding: 0 0 0 0;
+}
+.sys__usbicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #1a222b;
+  color: var(--text);
+}
+.sys__usbtext h3 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 760;
+}
+.sys__usbbadge {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+}
+.sys__usbtext p {
+  margin: 10px 0 0;
+  max-width: 336px;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 31px;
+}
+.sys__usbbtn.btn {
+  height: 74px;
+  min-height: 0;
+  margin-top: 2px;
+  font-size: 24px;
+}
+.sys__warn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 0;
+  color: var(--warn);
+  font-size: 17px;
+}
