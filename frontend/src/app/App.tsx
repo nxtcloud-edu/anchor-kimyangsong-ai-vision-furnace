@@ -27,7 +27,7 @@ function Shell() {
         <HandAlarmBanner />
         <Toaster />
       </Stage>
-    <DemoPanel />
+      <DemoPanel />
     </>
   )
 }
