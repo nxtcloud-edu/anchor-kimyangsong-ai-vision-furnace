@@ -1,17 +1,20 @@
+/* Sits exactly over the top bar, so page titles and their ‹ 닫기 stay readable below it.
+   Taps pass through to the (covered) tabs, so navigation keeps working during the alarm. */
 .hand-alarm {
   position: absolute;
-  top: var(--topbar-h);
+  top: 0;
   left: 0;
   right: 0;
   z-index: 55; /* above pages and modals, below toasts */
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 72px;
+  height: var(--topbar-h);
   padding: 0 28px;
+  pointer-events: none;
   border-bottom: 2px solid #ff8a8a;
   background: linear-gradient(90deg, #c81e1e, var(--danger) 50%, #c81e1e);
-  box-shadow: 0 10px 30px rgba(240, 82, 82, 0.45);
+  box-shadow: 0 4px 14px rgba(240, 82, 82, 0.35);
   color: #fff;
   font-size: 26px;
   animation: hand-alarm-pulse 1s ease-in-out infinite;

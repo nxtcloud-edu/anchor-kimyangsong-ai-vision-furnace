@@ -163,6 +163,8 @@ test('camera detection: hand_in_chamber (vs video 0:13–0:25)', async ({ page }
   await openCamera(page, 'hand_in_chamber')
   await aiOn(page, '객체 검출')
   await expect(card(page)).toContainText('경보 — 손 감지', { timeout: 10_000 })
+  // The alarm flip triggers one more detection run; capture once it has settled.
+  await expect(page.getByRole('button', { name: '다시 재기' })).toBeEnabled({ timeout: 10_000 })
   await frameLoaded(page)
   await capture(page, 'camera-hand')
   await scenario(page.request, 'tray_pre_sinter')
