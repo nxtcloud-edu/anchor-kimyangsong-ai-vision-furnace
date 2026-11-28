@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useSchedules } from '../api/schedules'
+import { useCurrentSchedule } from '../api/useCurrentSchedule'
 import { GearIcon, HomeIcon, ScheduleIcon } from '../components/icons'
 import { useLive, type Connection } from '../store/live'
 import { DEFAULT_SETTINGS_PATH } from './settingsTabs'
@@ -21,18 +21,12 @@ const CONN_LABEL: Record<Connection, string> = {
   connecting: '연결 중',
 }
 
-function useScheduleName(): string {
-  const live = useLive((s) => s.furnace?.schedule_name)
-  const { data } = useSchedules()
-  return live || data?.find((s) => s.favorite)?.name || '—'
-}
-
 /** Top navigation bar: 홈/스케줄/설정 tabs, connection state, schedule, temperature, clock. */
 export function TopBar() {
   const { pathname } = useLocation()
   const connection = useLive((s) => s.connection)
   const temp = useLive((s) => s.furnace?.temp_c)
-  const scheduleName = useScheduleName()
+  const scheduleName = useCurrentSchedule().name || '—'
   const clock = useClock()
   // The home screen shows schedule and temperature in its own header, so the bar omits them (ref 021).
   const isHome = pathname === '/'

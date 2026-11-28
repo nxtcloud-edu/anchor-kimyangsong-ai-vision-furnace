@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { useLive } from '../store/live'
+import { useSelection } from '../store/selection'
 import { TopBar } from './TopBar'
 
 function renderBar(path = '/settings/idletemp') {
@@ -18,6 +19,7 @@ function renderBar(path = '/settings/idletemp') {
 
 beforeEach(() => {
   useLive.setState(useLive.getInitialState())
+  useSelection.setState(useSelection.getInitialState())
   vi.stubGlobal('fetch', vi.fn(async () => new Response('[]', { status: 200 })))
 })
 
@@ -30,12 +32,25 @@ test('TopBar shows disconnected', () => {
 test('TopBar shows connected, schedule, integer temp', () => {
   useLive.setState({
     connection: 'open',
-    furnace: { schedule_name: '지르코니아 표준 1530', temp_c: 25.6 } as never,
+    furnace: { status: 'running', schedule_id: 1, schedule_name: '지르코니아 표준 1530', temp_c: 25.6 } as never,
   })
   renderBar()
   expect(screen.getByText('연결됨')).toBeInTheDocument()
   expect(screen.getByText('지르코니아 표준 1530')).toBeInTheDocument()
   expect(screen.getByText('26°C')).toBeInTheDocument()
+})
+
+test('TopBar uses the shared current-schedule rule: selected schedule when idle', async () => {
+  const list = [
+    { id: 1, name: '지르코니아 표준 1530', folder: '', favorite: true, stages: [] },
+    { id: 2, name: '고투명 1500', folder: '', favorite: false, stages: [] },
+  ]
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(list), { status: 200 })))
+  useSelection.setState({ selectedScheduleId: 2 })
+  renderBar()
+  expect(await screen.findByText('고투명 1500')).toBeInTheDocument()
+  useSelection.setState({ selectedScheduleId: null })
+  expect(await screen.findByText('지르코니아 표준 1530')).toBeInTheDocument()
 })
 
 test('TopBar shows ko-KR 12h clock', () => {

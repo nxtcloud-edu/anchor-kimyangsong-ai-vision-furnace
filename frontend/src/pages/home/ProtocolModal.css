@@ -1,0 +1,35 @@
+.protocol-modal {
+  width: 738px;
+}
+.protocol-modal .modal__body {
+  padding: 28px 26px;
+}
+.protocol {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.protocol th:nth-child(1) { width: 172px; }
+.protocol th:nth-child(2) { width: 164px; }
+.protocol th:nth-child(3) { width: 166px; }
+.protocol th {
+  height: 60px;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 600;
+}
+.protocol td {
+  height: 57.5px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 500;
+}
+.protocol tbody tr:last-child td {
+  border-bottom: 1px solid var(--border);
+}
+.protocol__current td {
+  background: #222527;
+  color: var(--warn);
+}

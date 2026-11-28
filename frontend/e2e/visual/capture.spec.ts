@@ -1,14 +1,19 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
 
 /**
  * One test per reference screen/state. Saves the 1280×800 stage to e2e/visual/out/<NNN>.png
  * for side-by-side comparison with docs/reference/screens/<NNN>.png.
+ *
+ * Tests share one fresh backend and run in file order: idle screens first, then the states that
+ * start a schedule (020) or raise the hand alarm.
  */
 const OUT = fileURLToPath(new URL('./out/', import.meta.url))
 
 // Reference screenshots show 오후 4:41.
 const REF_TIME = new Date('2026-11-27T16:41:00+09:00')
+
+type Furnace = { status: string; stage_index: number; temp_c: number }
 
 async function open(page: Page, path: string) {
   await page.clock.setFixedTime(REF_TIME)
@@ -21,9 +26,72 @@ async function capture(page: Page, name: string) {
   await page.getByTestId('stage').screenshot({ path: `${OUT}${name}.png`, animations: 'disabled' })
 }
 
-test('021 home top bar (idle)', async ({ page }) => {
+async function openIdleHome(page: Page) {
   await open(page, '/')
+  await expect(page.getByText('지르코니아 표준 1530')).toBeVisible()
+  await expect(page.getByText('시작 대기')).toBeVisible()
+}
+
+const speed = (req: APIRequestContext, factor: number) => req.post('/api/demo/speed', { data: { factor } })
+
+/** Run the furnace forward at demo speed until `cond` holds for the live state. */
+async function runUntil(req: APIRequestContext, factor: number, cond: (f: Furnace) => boolean) {
+  await speed(req, factor)
+  await expect
+    .poll(async () => cond((await (await req.get('/api/furnace/state')).json()) as Furnace), {
+      timeout: 40_000,
+      intervals: [200],
+    })
+    .toBe(true)
+}
+
+test('021 home (idle)', async ({ page }) => {
+  await openIdleHome(page)
   await capture(page, '021')
+})
+
+test('019 protocol modal over home', async ({ page }) => {
+  await openIdleHome(page)
+  await page.getByRole('button', { name: '전체 단계' }).click()
+  await expect(page.getByRole('dialog', { name: '프로토콜 전체 단계' })).toBeVisible()
+  await capture(page, '019')
+})
+
+test('018 start-confirm modal over home', async ({ page }) => {
+  await openIdleHome(page)
+  // Freeze timers so the 5-second countdown stays at "확인 (5)" and never auto-starts.
+  await page.clock.install({ time: REF_TIME })
+  await page.clock.pauseAt(REF_TIME)
+  await page.getByRole('button', { name: '스케줄 시작' }).click()
+  await expect(page.getByRole('button', { name: '확인 (5)' })).toBeVisible()
+  await capture(page, '018')
+  await page.getByRole('button', { name: '취소' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('020 home (running, 가열 (2) ~1277°C)', async ({ page }) => {
+  const req = page.request
+  expect((await req.post('/api/furnace/start', { data: { schedule_id: 1 } })).ok()).toBe(true)
+  await runUntil(req, 600, (f) => f.stage_index === 2 && f.temp_c >= 1150)
+  await runUntil(req, 60, (f) => f.temp_c >= 1272)
+  await speed(req, 1)
+  await open(page, '/')
+  await expect(page.getByText('가열 중')).toBeVisible()
+  await expect(page.getByText('가열 (2)')).toBeVisible()
+  await capture(page, '020')
+})
+
+test('hand alarm banner appears within 1 s of the hand and clears when it leaves', async ({ page }) => {
+  await open(page, '/settings/idletemp')
+  await page.request.post('/api/demo/scenario', { data: { name: 'hand_in_chamber' } })
+  await expect(page.getByRole('alert')).toContainText('경보 — 손 감지', { timeout: 3000 })
+  await capture(page, 'hand-alarm-settings')
+  await page.getByRole('link', { name: /홈/ }).click()
+  await expect(page.getByText('가열 중')).toBeVisible()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await capture(page, 'hand-alarm-home')
+  await page.request.post('/api/demo/scenario', { data: { name: 'tray_pre_sinter' } })
+  await expect(page.getByRole('alert')).toHaveCount(0, { timeout: 3000 })
 })
 
 test('002 settings layout (idletemp)', async ({ page }) => {

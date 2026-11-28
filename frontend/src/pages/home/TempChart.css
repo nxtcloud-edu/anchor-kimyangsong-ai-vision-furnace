@@ -1,0 +1,87 @@
+/* Positioned in the right home panel's coordinates (panel origin = stage 449,228). */
+.temp-chart {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 352px;
+}
+.temp-chart__svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.temp-chart__legend {
+  position: absolute;
+  top: 20px;
+  right: 19px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: #c6cdd4;
+  font-size: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.temp-chart__pct {
+  min-width: 79px;
+  margin-right: 19px;
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 800;
+  text-align: right;
+}
+.temp-chart__key {
+  width: 32px;
+  height: 0;
+  margin-right: 8px;
+  border-top: 4px solid #ffa62b;
+}
+.temp-chart__key--target {
+  margin-left: 20px;
+  border-top: 2px dashed #9aa3ad;
+}
+.temp-chart__unit,
+.temp-chart__xlabel {
+  fill: var(--muted);
+  font-size: 19px;
+}
+.temp-chart__ylabel {
+  fill: var(--muted);
+  font-size: 21px;
+}
+.temp-chart__grid {
+  stroke: #1e2731;
+  stroke-width: 1;
+}
+.temp-chart__axis {
+  stroke: #36424f;
+  stroke-width: 1;
+}
+.temp-chart__target {
+  fill: none;
+  stroke: #959ea8;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.temp-chart__now {
+  fill: none;
+  stroke: #ffa62b;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.temp-chart__bar {
+  position: absolute;
+  left: 107px;
+  top: 341px;
+  width: 659px;
+  height: 5px;
+  border-radius: 3px;
+  background: #222b35;
+  overflow: hidden;
+}
+.temp-chart__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}

@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { EmptyPage } from '../pages/EmptyPage'
+import { HomePage } from '../pages/home/HomePage'
 import { SettingsRoute } from '../pages/settings/SettingsRoute'
 import { DEFAULT_SETTINGS_PATH } from '../layout/settingsTabs'
 
@@ -9,7 +10,7 @@ const Gallery = import.meta.env.DEV ? lazy(() => import('../pages/dev/Gallery').
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<EmptyPage />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/schedule" element={<EmptyPage />} />
       <Route path="/schedule/new" element={<EmptyPage />} />
       <Route path="/schedule/:id/edit" element={<EmptyPage />} />

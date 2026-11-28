@@ -1,0 +1,125 @@
+/* Positioned in the right home panel's coordinates (panel origin = stage 449,228). */
+.stage-card,
+.stage-next {
+  position: absolute;
+  left: 19px;
+  width: 775px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.stage-card {
+  top: 363px;
+  height: 105px;
+  display: grid;
+  grid-template-columns: 215px 187px 186px 1fr;
+}
+.stage-card__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 7px;
+  border-left: 1px solid var(--border);
+}
+.stage-card__cell:first-child {
+  border-left: 0;
+  padding: 0 12px;
+}
+.stage-card__current {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 16px !important;
+}
+.stage-card__caption {
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 600;
+}
+.stage-card__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--warn);
+  font-size: 26px;
+  font-weight: 760;
+}
+.stage-card__value {
+  color: var(--text);
+  font-size: 37px;
+  font-weight: 760;
+  line-height: 1;
+  white-space: nowrap;
+}
+.stage-card__label {
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 400;
+}
+.stage-next {
+  top: 479px;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 23px;
+}
+.stage-next__caption {
+  margin-right: 1px;
+  color: var(--muted);
+  font-size: 20px;
+}
+.stage-next__name {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+}
+.stage-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.stage-icon--dry {
+  background: #10302f;
+}
+.stage-icon__diamond {
+  width: 17px;
+  height: 17px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.stage-icon--heat {
+  background: #3a2f20;
+  color: var(--warn);
+}
+.stage-icon--heat.stage-icon--next {
+  color: #f6eee2;
+}
+.stage-icon--cool {
+  background: #172a40;
+  color: #3e9bf0;
+}
+.stage-all {
+  position: absolute;
+  left: 509px;
+  top: 478px;
+  width: 269px;
+  height: 61px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: #0e151c;
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 760;
+}
+.stage-all:active:not(:disabled) {
+  filter: brightness(1.2);
+}
+.stage-all:disabled {
+  opacity: 0.45;
+}

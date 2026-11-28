@@ -19,7 +19,8 @@ export default defineConfig({
     {
       command: 'cd ../backend && DEMO_PANEL=1 DB_URL=sqlite:// uv run uvicorn app.main:app --port 8000',
       url: 'http://localhost:8000/api/health',
-      reuseExistingServer: true,
+      // Always a fresh backend so captures start from seed data (an existing :8000 makes the run fail fast).
+      reuseExistingServer: false,
       timeout: 120_000,
     },
     {

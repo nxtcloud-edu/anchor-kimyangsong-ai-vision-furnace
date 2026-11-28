@@ -137,3 +137,21 @@ export const UpdateIcon = ({ size = 32, ...p }: P) => (
     <path d="M27 3v7h-7" />
   </svg>
 )
+
+export const ArrowDownIcon = ({ size = 34, ...p }: P) => (
+  <svg viewBox="0 0 34 34" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" {...base(size, p)}>
+    <path d="M17 2v29M4 18l13 13 13-13" />
+  </svg>
+)
+
+export const ArrowUpIcon = ({ size = 34, ...p }: P) => (
+  <svg viewBox="0 0 34 34" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" {...base(size, p)}>
+    <path d="M17 32V3M4 16 17 3l13 13" />
+  </svg>
+)
+
+export const PlayIcon = ({ size = 38, ...p }: P) => (
+  <svg viewBox="0 0 32 38" {...base(size, p)} width={(size * 32) / 38} fill="currentColor" stroke="none">
+    <path d="M0 0 32 19 0 38Z" />
+  </svg>
+)

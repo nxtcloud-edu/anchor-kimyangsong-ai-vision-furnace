@@ -1,0 +1,138 @@
+/* Coordinates relative to the furnace box (ref 020: x 122–332, y 268–538 on the stage). */
+.furnace {
+  position: relative;
+  width: 210px;
+  height: 270px;
+}
+.furnace__body {
+  position: absolute;
+  left: 17px;
+  top: 0;
+  width: 176px;
+  height: 260px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.06)),
+    linear-gradient(90deg, #c3c6cb 0%, #e5e7ea 22%, #f7f8f9 48%, #e3e5e8 76%, #bfc2c7 100%);
+}
+/* Warm light at the tray gap and the base while heating (over the body, under badge/window). */
+.furnace__glow {
+  position: absolute;
+  inset: 0 -20px;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 110px 34px at 50% 156px, rgba(255, 190, 110, 0.5), transparent 75%),
+    radial-gradient(ellipse 60px 22px at 50% 262px, rgba(255, 205, 140, 0.45), transparent 75%);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.furnace--active .furnace__glow {
+  opacity: 1;
+}
+.furnace__badge {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 18px;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff, #eceef1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  color: #2e3844;
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.furnace__mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3a4553;
+}
+.furnace--heat .furnace__badge {
+  box-shadow: 0 0 12px rgba(255, 170, 80, 0.45);
+}
+.furnace--heat .furnace__badge,
+.furnace--paused .furnace__badge {
+  border-color: #e3b47e;
+  color: #b25f0e;
+}
+.furnace--heat .furnace__mark {
+  width: 19px;
+  height: 16px;
+  border-radius: 0;
+  background: #b25f0e;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.furnace--cool .furnace__badge {
+  border-color: #8fbbe6;
+  color: #1f6fb8;
+}
+.furnace--cool .furnace__mark {
+  width: 19px;
+  height: 16px;
+  border-radius: 0;
+  background: #1f6fb8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.furnace--paused .furnace__mark {
+  width: 16px;
+  height: 18px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #b25f0e 0 35%, transparent 35% 65%, #b25f0e 65%);
+}
+.furnace--done .furnace__badge {
+  border-color: #7fd9b6;
+  color: #138a5e;
+}
+.furnace--done .furnace__mark {
+  background: #1fae78;
+}
+.furnace__disc {
+  position: absolute;
+  left: 0;
+  top: 153px;
+  width: 210px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e9ebee 0%, #a9adb3 45%, #6c7077 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.furnace__window {
+  position: absolute;
+  left: 35px;
+  top: 175px;
+  width: 140px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #2a3039;
+  border-radius: 11px;
+  background: #050608;
+  color: var(--warn);
+  font-size: 31px;
+  font-weight: 800;
+}
+.furnace--active .furnace__window {
+  border-color: #a87a35;
+}
+.furnace__foot {
+  position: absolute;
+  top: 260px;
+  width: 23px;
+  height: 10px;
+  border-radius: 0 0 2px 2px;
+  background: #0a0b0d;
+}
+.furnace__foot--l {
+  left: 30px;
+}
+.furnace__foot--r {
+  left: 157px;
+}

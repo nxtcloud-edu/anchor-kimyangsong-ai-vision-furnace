@@ -1,0 +1,35 @@
+.lift-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.lift-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 96px;
+  padding: 4px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+.lift-btn:active {
+  filter: brightness(1.2);
+  transform: scale(0.98);
+}
+.lift-btn--stop {
+  border-color: #b9893d;
+  background: linear-gradient(160deg, #2a2519, #161b22 75%);
+}
+.lift-btn__square {
+  width: 33px;
+  height: 33px;
+  border-radius: 6px;
+  background: var(--warn);
+}
