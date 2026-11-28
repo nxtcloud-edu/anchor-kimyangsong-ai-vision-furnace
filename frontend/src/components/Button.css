@@ -39,3 +39,9 @@
   border-color: transparent;
   background: transparent;
 }
+
+.btn--lg {
+  min-height: 78px;
+  font-size: 24px;
+  font-weight: 800;
+}

@@ -1,0 +1,99 @@
+/* Refs 002/004/010/011/012: outer panel with a description card (left) and a control card (right). */
+.numset {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 19px;
+  padding: 20px 24px;
+}
+.numset__intro {
+  flex: 0 0 458px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 31px;
+  text-align: center;
+}
+.numset__badge {
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  margin-bottom: 21px;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.numset__badge--amber {
+  border-color: var(--warn);
+  background: #262320;
+  color: var(--warn);
+}
+.numset__badge--teal {
+  border-color: var(--accent);
+  background: #0f2227;
+  color: var(--accent);
+}
+.numset__badge--green {
+  border-color: #16b8b0;
+  background: #17302d;
+  color: var(--ok);
+}
+.numset__title {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 760;
+  line-height: 34px;
+}
+.numset__desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 450;
+  line-height: 31px;
+  overflow-wrap: anywhere;
+}
+.numset__desc + .numset__desc {
+  margin-top: 21px;
+}
+.numset__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 26px 0 26px;
+}
+.numset__label {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.numset__stepper {
+  width: 606px;
+}
+.numset .stepper__btn {
+  font-size: 42px;
+  font-weight: 550;
+}
+.numset__hint {
+  margin: 13px 0 22px;
+  color: #8995a1;
+  font-size: 17px;
+  line-height: 20px;
+}
+.numset__actions {
+  display: flex;
+  gap: 12px;
+}
+.numset__actions .btn:first-child {
+  flex: 0 0 234px;
+}
+.numset__actions .btn:last-child {
+  flex: 1;
+}
+.numset .btn--primary {
+  border-color: #18c2bb;
+}

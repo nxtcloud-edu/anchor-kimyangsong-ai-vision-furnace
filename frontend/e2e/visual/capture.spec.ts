@@ -228,8 +228,28 @@ test('hand alarm banner appears within 1 s of the hand and clears when it leaves
 test('002 settings layout (idletemp)', async ({ page }) => {
   await open(page, '/settings/idletemp')
   await expect(page.getByRole('heading', { name: '유휴온도' })).toBeVisible()
-  await expect(page.getByText(/°C$/)).toBeVisible()
+  await expect(page.getByRole('textbox')).toHaveValue('300')
   await capture(page, '002')
+})
+
+for (const [num, path, heading, value] of [
+  ['004', 'night', '나이트모드', '100'],
+  ['010', 'tray', '트레이', '400'],
+  ['012', 'tempcal', '온도보정', '0'],
+] as const) {
+  test(`${num} numeric setting (${path})`, async ({ page }) => {
+    await open(page, `/settings/${path}`)
+    await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible()
+    await expect(page.getByRole('textbox')).toHaveValue(value)
+    await capture(page, num)
+  })
+}
+
+test('011 safe mode', async ({ page }) => {
+  await open(page, '/settings/safemode')
+  await expect(page.getByRole('heading', { name: '세이프모드', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '30분' })).toHaveAttribute('aria-pressed', 'true')
+  await capture(page, '011')
 })
 
 // Shared components placed at reference coordinates (dev-only /__gallery fixture).

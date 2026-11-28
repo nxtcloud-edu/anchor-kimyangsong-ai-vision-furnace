@@ -1,0 +1,45 @@
+/* Ref 011: control card is top-aligned; segmented 사용 안 함/사용, preset chips, stepper, 저장. */
+.safemode .numset__control {
+  justify-content: flex-start;
+  padding-top: 25px;
+}
+.safemode .numset__label {
+  margin-bottom: 15px;
+}
+.safemode__seg {
+  display: grid;
+  grid-template-columns: 350px 303px;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+.safemode__seg .btn {
+  height: 62px;
+  min-height: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.safemode__chips {
+  display: grid;
+  grid-template-columns: 120px 119px 119px 119px 142px;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.safemode__chips .btn {
+  height: 62px;
+  min-height: 0;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.safemode__step {
+  width: 606px;
+}
+.safemode__step--dim {
+  opacity: 0.4;
+}
+.safemode .numset__hint {
+  margin: 14px 0 21px;
+}
+.safemode .numset__actions .btn {
+  flex: 0 0 234px;
+}
