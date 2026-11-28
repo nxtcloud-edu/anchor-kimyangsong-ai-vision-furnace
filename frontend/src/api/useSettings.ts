@@ -7,15 +7,15 @@ import type { components } from './schema'
 export type DeviceSettings = components['schemas']['DeviceSettings']
 export type SettingsPatch = components['schemas']['SettingsPatch']
 
-const KEY = ['settings']
+export const SETTINGS_KEY = ['settings'] as const
 
 /** Device settings (`/api/settings`). `save` resolves true on success (toast "저장했습니다") and false after an error toast. */
 export function useSettings() {
   const qc = useQueryClient()
-  const query = useQuery({ queryKey: KEY, queryFn: () => api.get<DeviceSettings>('/settings') })
+  const query = useQuery({ queryKey: SETTINGS_KEY, queryFn: () => api.get<DeviceSettings>('/settings') })
   const mutation = useMutation({
     mutationFn: (patch: SettingsPatch) => api.patch<DeviceSettings>('/settings', patch),
-    onSuccess: (next) => qc.setQueryData(KEY, next),
+    onSuccess: (next) => qc.setQueryData(SETTINGS_KEY, next),
   })
   const save = async (patch: SettingsPatch): Promise<boolean> => {
     try {

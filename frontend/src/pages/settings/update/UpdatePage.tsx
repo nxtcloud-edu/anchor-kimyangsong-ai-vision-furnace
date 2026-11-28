@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { errorMessage } from '../../../api/errors'
 import { systemApi, useDevice } from '../../../api/system'
+import { SETTINGS_KEY } from '../../../api/useSettings'
 import { Button } from '../../../components/Button'
 import { Modal } from '../../../components/Modal'
 import { toast } from '../../../components/toastStore'
@@ -31,7 +32,7 @@ export function UpdatePage() {
     setConfirmReset(false)
     try {
       await systemApi.reset()
-      await qc.invalidateQueries({ queryKey: ['settings'] })
+      await qc.invalidateQueries({ queryKey: SETTINGS_KEY })
       toast('소프트웨어를 초기화했습니다', 'success')
     } catch (e) {
       toast(errorMessage(e), 'error')

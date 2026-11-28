@@ -191,3 +191,13 @@ def test_noise_independent_of_step_size():
 
     for dt in (1, 10, 60):
         assert jitter(dt) == pytest.approx(0.5, abs=0.15)
+
+
+def test_vacuum_test_reports_elapsed():
+    sim = FurnaceSimulator(rng=random.Random(0))
+    sim.start_vacuum_test(duration_s=60)
+    assert sim.state.elapsed_s == 0
+    sim.step(30)
+    assert sim.state.elapsed_s == pytest.approx(30)
+    sim.step(40)
+    assert sim.state.status == "idle" and sim.state.elapsed_s == 0

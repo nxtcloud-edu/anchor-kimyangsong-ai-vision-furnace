@@ -2,6 +2,7 @@ import { api } from '../../../api/client'
 import { errorMessage } from '../../../api/errors'
 import { toast } from '../../../components/toastStore'
 import { useLive } from '../../../store/live'
+import { isFurnaceBusy } from '../furnaceBusy'
 import { ProcessCard } from '../ProcessCard'
 
 /** 가마청소 (ref 001): target 600°C, elapsed seconds from the live furnace state. */
@@ -27,7 +28,7 @@ export function CleaningPage() {
       ]}
       actionLabel="가마청소 시작"
       onAction={() => void start()}
-      disabled={status !== undefined && status !== 'idle' && status !== 'stopped' && status !== 'done'}
+      disabled={isFurnaceBusy(status)}
     />
   )
 }

@@ -142,7 +142,7 @@ class FurnaceSimulator:
             stage_hold_s=stage.hold_min * 60 if stage else 0,
             temp_c=self._display_temp(),
             setpoint_c=self._setpoint,
-            elapsed_s=self._elapsed,
+            elapsed_s=self._vac_elapsed if self._status == "vacuum_test" else self._elapsed,
             total_s=total,
             remaining_s=remaining,
             progress=1.0 if self._status == "done" else (

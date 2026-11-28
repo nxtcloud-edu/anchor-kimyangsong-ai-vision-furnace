@@ -7,7 +7,7 @@ import { Card } from '../../../components/Card'
 import { toast } from '../../../components/toastStore'
 import './RegisterPage.css'
 
-const QR_VALUE = 'easydental://register?sn=AVX-2026-0001'
+const QR_VALUE = 'easydental://register?sn=AVX-2026-0001&model=AIVEX&fw=2.36&hw=1.2&os=bookworm'
 
 /** 제품 등록 (ref 008): QR link plus a simulated EasyDental account form. */
 export function RegisterPage() {
@@ -34,7 +34,7 @@ export function RegisterPage() {
     <Card variant="panel" className="reg">
       <Card className="reg__qr">
         <div className="reg__code">
-          <QRCodeSVG value={QR_VALUE} size={178} marginSize={0} />
+          <QRCodeSVG value={QR_VALUE} size={178} marginSize={0} level="Q" />
         </div>
         <h2 className="reg__title">이지덴틀 연결</h2>
         <p className="reg__desc">이지덴틀 앱에서 위 QR 코드를 찍으면 아이디 입력 없이 등록됩니다. 또는 아래에 이지덴틀 계정으로 로그인해 등록할 수 있습니다.</p>
