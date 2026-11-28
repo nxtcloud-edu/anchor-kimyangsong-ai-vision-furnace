@@ -96,8 +96,16 @@ def test_history_sampled_every_60s_and_capped():
     sim = started()
     sim.step(600)
     assert len(sim.state.history) == 11  # t=0..600
-    sim.step(70000)
-    assert len(sim.state.history) <= 1000
+
+
+def test_history_cap_trims_oldest(monkeypatch):
+    from app.furnace import simulator
+
+    monkeypatch.setattr(simulator, "HISTORY_MAX", 5)
+    sim = started()
+    sim.step(1200)  # 21 points sampled
+    h = sim.state.history
+    assert len(h) == 5 and h[0][0] > 0 and h[-1][0] == 1200
 
 
 def test_initial_state():
@@ -136,3 +144,50 @@ def test_start_while_running_rejected():
     sim = started()
     with pytest.raises(ValueError):
         sim.start(ZIRCONIA_1530)
+
+
+def test_skip_to_done_has_zero_remaining_and_full_progress():
+    sim = started()
+    for _ in range(len(ZIRCONIA_1530.stages)):
+        sim.skip_stage()
+    s = sim.state
+    assert s.status == "done" and s.remaining_s == 0 and s.progress == 1
+
+
+def test_skip_recomputes_remaining():
+    sim = started()
+    sim.skip_stage()  # dry -> heat 1, same total
+    s = sim.state
+    assert s.remaining_s == pytest.approx(361.75 * 60)
+    sim.skip_stage()  # skip heat 1 (setpoint still 25): heat 2 now ramps 25->1530
+    s = sim.state
+    expected = ((1530 - 25) / 5 + 120 + (1530 - 900) / 15 + 30) * 60
+    assert s.remaining_s == pytest.approx(expected)
+    assert s.progress == pytest.approx(s.elapsed_s / (s.elapsed_s + s.remaining_s))
+
+
+def test_final_history_point_on_done_and_cleaning():
+    sim = started()
+    run(sim, 600)
+    assert sim.state.history[-1][0] == pytest.approx(sim.state.elapsed_s)
+    c = FurnaceSimulator(rng=random.Random(0))
+    c.start_cleaning()
+    c.step(3530)  # ends at 3525 s
+    assert c.state.status == "idle"
+    assert c.state.history[-1][0] == pytest.approx(58.75 * 60)
+
+
+def test_noise_independent_of_step_size():
+    import statistics
+
+    def jitter(dt):
+        sim = FurnaceSimulator(rng=random.Random(1), noise_c=0.5)
+        sim.step(600)
+        vals = []
+        for _ in range(int(6000 / dt)):
+            sim.step(dt)
+            vals.append(sim.state.temp_c)
+        return statistics.pstdev(vals)
+
+    for dt in (1, 10, 60):
+        assert jitter(dt) == pytest.approx(0.5, abs=0.15)

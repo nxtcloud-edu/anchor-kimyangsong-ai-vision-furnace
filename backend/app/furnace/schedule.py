@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 MAX_TARGET_C = 1560.0
 OPEN_COOL_RATE_C_PER_MIN = 20.0
@@ -31,7 +31,7 @@ class Schedule(BaseModel):
     name: str
     folder: str = ""
     favorite: bool = False
-    stages: list[Stage]
+    stages: list[Stage] = Field(min_length=1)
 
 
 def ramp_rate(stage: Stage) -> float | None:

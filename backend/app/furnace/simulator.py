@@ -57,7 +57,10 @@ class FurnaceSimulator:
         self._travel = lift_travel_s
 
         self._status: Status = "idle"
-        self._raw_temp = ambient_c  # 보정 전 측정값
+        self._raw_temp = ambient_c  # 보정 전 측정값 (노이즈 제외)
+        self._noise_now = 0.0  # 표시값에만 더하는 측정 노이즈
+        self._just_finished = False
+        self._pending_clear = False
         self._setpoint = ambient_c
         self._offset = 0.0
         self._idle_temp = 300.0
@@ -89,7 +92,23 @@ class FurnaceSimulator:
         return self._state
 
     def _display_temp(self) -> float:
-        return self._raw_temp + self._offset
+        return self._raw_temp + self._offset + self._noise_now
+
+    def _remaining_s(self) -> float:
+        """현재 커서와 setpoint에서 남은 스케줄 시간(초)."""
+        if not self._active:
+            return 0.0
+        st = self._stages[self._idx]
+        temp = self._setpoint
+        total = 0.0
+        if self._phase == "ramp":
+            rate = ramp_rate(st) or 1
+            total += abs(st.target_c - temp) / rate * 60 + st.hold_min * 60
+            temp = st.target_c
+        else:
+            total += self._hold_left
+        rest = self._stages[self._idx + 1 :]
+        return total + total_minutes(rest, temp) * 60
 
     def _lift_label(self) -> LiftState:
         if self._lift_dir > 0:
@@ -101,9 +120,16 @@ class FurnaceSimulator:
     def _sync(self) -> None:
         stage = self._stages[self._idx] if 0 <= self._idx < len(self._stages) else None
         nxt = self._stages[self._idx + 1].name if stage and self._idx + 1 < len(self._stages) else None
-        scheduled = self._status in ("running", "paused", "done", "cleaning", "stopped")
-        total = self._total_s if scheduled or self._active else 0.0
-        remaining = max(0.0, total - self._elapsed)
+        if self._active:
+            remaining = self._remaining_s()
+            total = self._elapsed + remaining
+        elif self._status == "done":
+            remaining, total = 0.0, self._elapsed
+        elif self._status == "stopped":
+            total = self._total_s
+            remaining = max(0.0, total - self._elapsed)
+        else:
+            remaining, total = 0.0, 0.0
         self._state = FurnaceState(
             status=self._status,
             schedule_id=self._schedule.id if self._schedule else None,
@@ -119,7 +145,9 @@ class FurnaceSimulator:
             elapsed_s=self._elapsed,
             total_s=total,
             remaining_s=remaining,
-            progress=min(1.0, self._elapsed / total) if total > 0 else 0.0,
+            progress=1.0 if self._status == "done" else (
+                min(1.0, self._elapsed / total) if total > 0 else 0.0
+            ),
             lift=self._lift_label(),
             vacuum_pct=self._vacuum,
             history=list(self._history),
@@ -175,6 +203,7 @@ class FurnaceSimulator:
             self._enter_stage(self._idx + 1)
         else:
             self._finish()
+            self._flush_finish()
         self._sync()
 
     # ---- 특수 운전 ----
@@ -276,13 +305,30 @@ class FurnaceSimulator:
 
     def _finish(self) -> None:
         self._active = False
+        self._just_finished = True
         if self._status == "cleaning":
-            self._clear_special()
+            self._pending_clear = True
             self._status = "idle"
             self._setpoint = self._ambient
         else:
             self._status = "done"
             self._setpoint = self._idle_temp
+
+    def _flush_finish(self) -> None:
+        """종료 시점의 마지막 history 점을 남기고, 클리닝이면 정리한다."""
+        if not self._just_finished:
+            return
+        self._just_finished = False
+        if not self._history or abs(self._history[-1][0] - self._elapsed) > _EPS:
+            self._history.append((self._elapsed, self._display_temp()))
+        self._trim_history()
+        if self._pending_clear:
+            self._pending_clear = False
+            self._clear_special()
+
+    def _trim_history(self) -> None:
+        if len(self._history) > HISTORY_MAX:
+            del self._history[: len(self._history) - HISTORY_MAX]
 
     # ---- 시간 진행 ----
     def step(self, dt_s: float) -> None:
@@ -294,7 +340,8 @@ class FurnaceSimulator:
         self._sync()
 
     def _substep(self, h: float) -> None:
-        if self._status in ("running", "cleaning"):
+        was_running = self._status in ("running", "cleaning")
+        if was_running:
             self._elapsed += self._advance(h)
         elif self._status == "vacuum_test":
             self._vac_elapsed += h
@@ -307,17 +354,17 @@ class FurnaceSimulator:
         self._follow(h)
         self._move_lift(h)
 
-        if self._status in ("running", "cleaning"):
+        if was_running:
             while self._elapsed >= self._next_hist - _EPS:
                 self._history.append((self._next_hist, self._display_temp()))
                 self._next_hist += HISTORY_EVERY_S
-            if len(self._history) > HISTORY_MAX:
-                del self._history[: len(self._history) - HISTORY_MAX]
+            self._trim_history()
+        self._flush_finish()
 
     def _follow(self, h: float) -> None:
         self._raw_temp += (self._setpoint - self._raw_temp) * (1 - math.exp(-h / self._tau))
-        if self._noise > 0:
-            self._raw_temp += self._rng.gauss(0, self._noise)
+        # 노이즈는 표시값에만 더한다. 스텝 크기와 무관하게 표준편차가 noise_c로 일정하다.
+        self._noise_now = self._rng.gauss(0, self._noise) if self._noise > 0 else 0.0
 
     def _move_lift(self, h: float) -> None:
         if self._lift_dir == 0:

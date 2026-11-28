@@ -32,3 +32,10 @@ def test_schedule_roundtrip():
     from app.furnace.schedule import Schedule
 
     assert Schedule.model_validate(ZIRCONIA_1530.model_dump()) == ZIRCONIA_1530
+
+
+def test_empty_stages_rejected():
+    from app.furnace.schedule import Schedule
+
+    with pytest.raises(ValidationError):
+        Schedule(name="x", stages=[])
