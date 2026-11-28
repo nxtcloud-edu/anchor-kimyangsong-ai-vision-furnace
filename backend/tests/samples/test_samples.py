@@ -39,7 +39,8 @@ def test_fixture_matches_source_and_contract(key):
     fx = STORE.get(key)
     assert fx.scenario == key
     meta = _meta(key)
-    assert (meta.width, meta.height) in {(1280, 720), (633, 607)}
+    expected = (633, 607) if key == "tray_post_sinter" else (1280, 720)
+    assert (meta.width, meta.height) == expected
     assert fx.detection is not None or fx.stack_height is not None
     if fx.detection is not None:
         res = DetectionResult(task="detection", model=MODEL, frame=meta, inference_ms=0,
@@ -66,6 +67,12 @@ def test_fixture_matches_source_and_contract(key):
         assert sorted(c.tier for c in sh.crucibles) == list(range(1, len(sh.crucibles) + 1))
         assert all(4 <= len(c.polygon) <= 8 for c in sh.crucibles)
         assert sh.in_view and sh.top_edge_y is not None
+        by_tier = {c.tier: c for c in sh.crucibles}
+        centroid_y = {t: sum(y for _, y in c.polygon) / len(c.polygon) for t, c in by_tier.items()}
+        for t in range(2, len(by_tier) + 1):  # tier 1 is the bottom: lower tiers sit lower in the image
+            assert centroid_y[t - 1] > centroid_y[t]
+        top_tier = by_tier[max(by_tier)]
+        assert sh.top_edge_y == min(y for _, y in top_tier.polygon)
 
 
 def test_post_sinter_has_exactly_one_defect():

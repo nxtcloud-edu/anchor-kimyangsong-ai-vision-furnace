@@ -84,8 +84,8 @@
     ],
     "top_edge_y": 63.0,
     "seat_offset_px": {
-      "u": 2.3,
-      "v": 1.7
+      "u": 2.5,
+      "v": 1.4
     },
     "in_view": true
   }
