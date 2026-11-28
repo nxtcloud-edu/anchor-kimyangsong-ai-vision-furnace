@@ -1,0 +1,63 @@
+{
+ "scenario": "tray",
+ "source": "frame.png",
+ "detection": {
+  "objects": [
+   {
+    "id": 0,
+    "kind": "single",
+    "sinter": "pre",
+    "bbox": [
+     4,
+     4,
+     20,
+     20
+    ],
+    "score": 0.95
+   },
+   {
+    "id": 1,
+    "kind": "single",
+    "sinter": "post",
+    "bbox": [
+     24,
+     6,
+     40,
+     22
+    ],
+    "score": 0.9
+   },
+   {
+    "id": 2,
+    "kind": "hand",
+    "sinter": null,
+    "bbox": [
+     40,
+     26,
+     62,
+     46
+    ],
+    "score": 0.88
+   }
+  ]
+ },
+ "quality": {
+  "0": {
+   "target_object_id": 0,
+   "defect_score": 0.9,
+   "defects": [
+    {
+     "type": "crack",
+     "score": 0.9,
+     "bbox": [
+      2,
+      2,
+      8,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ "stack_height": null
+}
