@@ -20,8 +20,8 @@ def test_ws_vision_and_alarm(client, rt):
         ws.receive_json()
         client.post("/api/demo/scenario", json={"name": "hand_in_chamber"})
         client.post("/api/vision/run", json={"mode": "detection"})
-        types = [ws.receive_json()["type"], ws.receive_json()["type"]]
-        assert types == ["alarm", "vision"]
+        types = [ws.receive_json()["type"] for _ in range(3)]
+        assert types == ["scenario", "alarm", "vision"]
 
 
 def test_ws_auth():

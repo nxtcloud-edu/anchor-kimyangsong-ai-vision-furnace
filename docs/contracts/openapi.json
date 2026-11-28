@@ -1252,6 +1252,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/HelloMsg"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ScenarioMsg"
                     }
                   ],
                   "title": "Response Ws Schema Api Ws Schema Get",
@@ -1261,7 +1264,8 @@
                       "furnace": "#/components/schemas/FurnaceMsg",
                       "vision": "#/components/schemas/VisionMsg",
                       "alarm": "#/components/schemas/AlarmMsg",
-                      "hello": "#/components/schemas/HelloMsg"
+                      "hello": "#/components/schemas/HelloMsg",
+                      "scenario": "#/components/schemas/ScenarioMsg"
                     }
                   }
                 }
@@ -2333,6 +2337,38 @@
           "name"
         ],
         "title": "ScenarioBody"
+      },
+      "ScenarioData": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ScenarioData"
+      },
+      "ScenarioMsg": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "scenario",
+            "title": "Type",
+            "default": "scenario"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ScenarioData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ScenarioMsg",
+        "description": "Demo scenario switched: vision results of the previous scene are stale."
       },
       "Schedule": {
         "properties": {

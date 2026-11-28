@@ -32,7 +32,9 @@ async def scenario(body: ScenarioBody, rt: Runtime = Depends(get_rt)) -> dict[st
     try:
         rt.demo.set_scenario(body.name)
     except ValueError as exc:
-        raise HTTPException(404, str(exc)) from exc
+        raise HTTPException(404, "알 수 없는 시나리오입니다") from exc
+    # Clients drop their vision results for the old scene and rerun the shown mode.
+    rt.hub.publish({"type": "scenario", "data": {"name": body.name}})
     return {"scenario": body.name}
 
 

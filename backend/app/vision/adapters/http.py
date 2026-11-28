@@ -24,10 +24,12 @@ def _jpeg(frame: Frame) -> bytes:
 
 
 class _HttpModel:
-    def __init__(self, base_url: str, client: httpx.Client | None = None, timeout: float = 5.0):
+    def __init__(self, base_url: str, client: httpx.Client | None = None, timeout: float = 5.0,
+                 name: str | None = None, version: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.client = client or httpx.Client(timeout=timeout)
-        self.info = ModelInfo(name="http:" + base_url, version="remote")
+        # name/version (config `options`) replace the on-screen model line so it needn't show the URL.
+        self.info = ModelInfo(name=name or "http:" + base_url, version=version or "remote")
 
     def _post[T: BaseModel](self, path: str, frame: Frame, schema: type[T],
                             extra: dict[str, str] | None = None) -> T:

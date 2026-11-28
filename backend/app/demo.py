@@ -28,7 +28,7 @@ class DemoController:
 
     def set_speed(self, factor: float) -> None:
         if factor not in SPEEDS:
-            raise ValueError(f"speed must be one of {SPEEDS}")
+            raise ValueError(f"배속은 {', '.join(map(str, SPEEDS))} 중 하나여야 합니다")
         self._runtime_speed(factor)
 
     def skip(self) -> None:

@@ -1084,6 +1084,23 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ScenarioData */
+        ScenarioData: {
+            /** Name */
+            name: string;
+        };
+        /**
+         * ScenarioMsg
+         * @description Demo scenario switched: vision results of the previous scene are stale.
+         */
+        ScenarioMsg: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "scenario";
+            data: components["schemas"]["ScenarioData"];
+        };
         /** Schedule */
         Schedule: {
             /** Id */
@@ -2318,7 +2335,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FurnaceMsg"] | components["schemas"]["VisionMsg"] | components["schemas"]["AlarmMsg"] | components["schemas"]["HelloMsg"];
+                    "application/json": components["schemas"]["FurnaceMsg"] | components["schemas"]["VisionMsg"] | components["schemas"]["AlarmMsg"] | components["schemas"]["HelloMsg"] | components["schemas"]["ScenarioMsg"];
                 };
             };
         };

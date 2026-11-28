@@ -71,6 +71,7 @@ class Runtime:
         self.vision = VisionService(
             build_models(config.vision, store), self.camera,
             load_calib(config.calib_path), self._broadcast,
+            on_hand_change=self._on_hand_change,
         )
         self.demo = DemoController(self.camera, self.vision, self._set_speed, self.sim.skip_stage)
         self._last_touch = now()
@@ -80,6 +81,12 @@ class Runtime:
 
     async def _broadcast(self, msg: dict) -> None:
         self.hub.publish(msg)
+
+    def _on_hand_change(self, hand: bool) -> None:
+        """A hand just appeared: halt a tray that is already travelling (interlocks only gate new moves)."""
+        if hand and self.sim.state.lift in ("moving_up", "moving_down"):
+            self.sim.lift("stop")
+            self.hub.publish({"type": "furnace", "data": self.sim.state.model_dump(mode="json")})
 
     def _set_speed(self, factor: float) -> None:
         self.speed = factor

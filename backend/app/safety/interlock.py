@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from app.furnace.simulator import FurnaceState
+from app.furnace.simulator import BUSY_REASONS, FurnaceState
 from app.store.settings import DeviceSettings
 from app.vision.domain import StackJudgement
 
@@ -33,10 +33,12 @@ def check_lift(
 
 
 def check_schedule_start(state: FurnaceState, stack: StackJudgement | None) -> Decision:
-    if state.status in ("running", "paused"):
-        return Decision(allowed=False, reason="이미 실행 중인 스케줄이 있습니다")
+    if state.status in BUSY_REASONS:
+        return Decision(allowed=False, reason=BUSY_REASONS[state.status])
     if stack is not None and stack.status in ("too_tall", "off_seat"):
         return Decision(allowed=False, reason=stack.message)
     if stack is None:
         return Decision(allowed=True, notice="적층 높이를 아직 확인하지 않았습니다")
+    if stack.status == "unknown":
+        return Decision(allowed=True, notice="적층 높이를 확인할 수 없습니다")
     return Decision(allowed=True)

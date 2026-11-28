@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
-from app.api.deps import conflict, get_rt
+from app.api.deps import busy_conflict, conflict, get_rt
 from app.furnace.simulator import FurnaceState
 from app.runtime import Runtime
 from app.safety.interlock import check_lift, check_schedule_start
@@ -43,7 +43,7 @@ async def start(body: StartBody, rt: Runtime = Depends(get_rt)) -> StartResponse
     try:
         rt.sim.start(schedule)
     except ValueError as exc:
-        raise conflict(str(exc)) from exc
+        raise busy_conflict(exc) from exc
     return StartResponse(state=rt.sim.state, notice=decision.notice)
 
 
@@ -77,7 +77,7 @@ def _special(path: str, call):
         try:
             call(rt)
         except ValueError as exc:
-            raise conflict(str(exc)) from exc
+            raise busy_conflict(exc) from exc
         return rt.sim.state
 
     handler.__name__ = path.replace("/", "_")

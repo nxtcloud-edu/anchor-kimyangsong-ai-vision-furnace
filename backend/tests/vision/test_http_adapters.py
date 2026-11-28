@@ -78,3 +78,11 @@ def test_registry_builds_http(store):
     assert isinstance(m.detector, HttpDetector)
     assert isinstance(m.quality, HttpQualityClassifier)
     assert isinstance(m.stack_height, HttpStackHeightEstimator)
+
+
+def test_http_model_name_version_override_via_options():
+    cfg = VisionConfig(detector="http:http://10.0.0.5:9000", quality="http:http://10.0.0.5:9000",
+                       options={"detector": {"name": "aivex-yolo", "version": "1.2"}})
+    models = build_models(cfg, None)
+    assert models.detector.info.model_dump() == {"name": "aivex-yolo", "version": "1.2"}
+    assert models.quality.info.name == "http:http://10.0.0.5:9000"

@@ -1,3 +1,5 @@
+import asyncio
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -44,7 +46,55 @@ def test_static_spa(tmp_path):
     assert c.get("/some/route").text == "<html>spa</html>"
     assert c.get("/api/nothing").status_code == 404
     assert c.get("/api/health").json() == {"status": "ok"}
-    assert c.get("/../etc/passwd").text == "<html>spa</html>"
+
+
+def test_static_spa_blocks_encoded_traversal(tmp_path):
+    """httpx normalises a literal `/../`, so send percent-encoded dots that reach the route as `..`."""
+    root = tmp_path / "static"
+    root.mkdir()
+    (root / "index.html").write_text("<html>spa</html>")
+    (tmp_path / "secret.txt").write_text("TOP-SECRET")
+    c = TestClient(create_app(make_config(static_dir=root)))
+    for raw in ("/%2e%2e/secret.txt", "/%2E%2E/secret.txt", "/a/%2e%2e/%2e%2e/secret.txt", "/..%2fsecret.txt"):
+        r = c.get(raw)
+        assert r.status_code == 200 and "TOP-SECRET" not in r.text, raw
+        assert r.text == "<html>spa</html>", raw
+
+
+async def test_static_spa_blocks_raw_scope_traversal(tmp_path):
+    """Drive the ASGI app directly with an un-normalised `..` path in the scope."""
+    root = tmp_path / "static"
+    root.mkdir()
+    (root / "index.html").write_text("<html>spa</html>")
+    (tmp_path / "secret.txt").write_text("TOP-SECRET")
+    app = create_app(make_config(static_dir=root))
+    scope = {
+        "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET",
+        "scheme": "http", "path": "/../secret.txt", "raw_path": b"/../secret.txt",
+        "query_string": b"", "root_path": "", "headers": [(b"host", b"test")],
+        "client": ("127.0.0.1", 1), "server": ("test", 80),
+    }
+    body = b""
+    sent_request = False
+    done = asyncio.Event()
+
+    async def receive():
+        nonlocal sent_request
+        if not sent_request:
+            sent_request = True
+            return {"type": "http.request", "body": b"", "more_body": False}
+        await done.wait()
+        return {"type": "http.disconnect"}
+
+    async def send(message):
+        nonlocal body
+        if message["type"] == "http.response.body":
+            body += message.get("body", b"")
+            if not message.get("more_body", False):
+                done.set()
+
+    await app(scope, receive, send)
+    assert b"TOP-SECRET" not in body and body == b"<html>spa</html>"
 
 
 def test_ws_schema(client):

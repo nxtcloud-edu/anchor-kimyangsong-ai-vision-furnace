@@ -47,6 +47,13 @@ class DetectedObject(BaseModel):
 class DetectionOutput(BaseModel):
     objects: list[DetectedObject]
 
+    @model_validator(mode="after")
+    def _unique_ids(self) -> "DetectionOutput":
+        ids = [o.id for o in self.objects]
+        if len(ids) != len(set(ids)):
+            raise ValueError("object ids must be unique")
+        return self
+
 
 class Defect(BaseModel):
     type: Literal["crack", "stain", "chip", "other"]

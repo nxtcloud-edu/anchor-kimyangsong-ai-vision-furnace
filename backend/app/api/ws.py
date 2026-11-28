@@ -37,12 +37,25 @@ class AlarmMsg(BaseModel):
     data: HandData
 
 
+class ScenarioData(BaseModel):
+    name: str
+
+
+class ScenarioMsg(BaseModel):
+    """Demo scenario switched: vision results of the previous scene are stale."""
+
+    type: Literal["scenario"] = "scenario"
+    data: ScenarioData
+
+
 class HelloMsg(BaseModel):
     type: Literal["hello"] = "hello"
     data: HelloData
 
 
-WsMessage = Annotated[FurnaceMsg | VisionMsg | AlarmMsg | HelloMsg, Field(discriminator="type")]
+WsMessage = Annotated[
+    FurnaceMsg | VisionMsg | AlarmMsg | HelloMsg | ScenarioMsg, Field(discriminator="type")
+]
 
 
 @router.get("/api/ws-schema", tags=["ws"])

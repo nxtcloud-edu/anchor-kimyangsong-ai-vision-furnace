@@ -49,3 +49,19 @@ def test_start_ok_and_without_stack_has_notice():
     assert check_schedule_start(idle_state(), judgement("ok")).allowed
     d = check_schedule_start(idle_state(), None)
     assert d.allowed and d.notice == "적층 높이를 아직 확인하지 않았습니다"
+
+
+def test_start_refused_with_korean_reason_in_special_modes():
+    reasons = {
+        "night": "나이트모드 실행 중입니다 — 정지 후 시작하세요",
+        "cleaning": "가마청소 실행 중입니다 — 정지 후 시작하세요",
+        "vacuum_test": "진공 테스트 실행 중입니다 — 정지 후 시작하세요",
+    }
+    for status, reason in reasons.items():
+        d = check_schedule_start(idle_state(status=status), judgement("ok"))
+        assert not d.allowed and d.reason == reason
+
+
+def test_start_with_unknown_stack_allowed_with_notice():
+    d = check_schedule_start(idle_state(), judgement("unknown"))
+    assert d.allowed and d.notice == "적층 높이를 확인할 수 없습니다"

@@ -18,6 +18,23 @@ CLEAN_RATE_C_PER_MIN = 20.0
 VACUUM_TARGET_PCT = 98.0
 _EPS = 1e-9
 
+# Korean reasons for refusing a new run while the furnace is busy (shown to the user as-is).
+BUSY_REASONS: dict[str, str] = {
+    "running": "이미 실행 중인 스케줄이 있습니다",
+    "paused": "이미 실행 중인 스케줄이 있습니다",
+    "cleaning": "가마청소 실행 중입니다 — 정지 후 시작하세요",
+    "night": "나이트모드 실행 중입니다 — 정지 후 시작하세요",
+    "vacuum_test": "진공 테스트 실행 중입니다 — 정지 후 시작하세요",
+}
+
+
+class FurnaceBusyError(ValueError):
+    """The furnace is already running something; the message is the Korean reason."""
+
+    def __init__(self, status: str) -> None:
+        self.status = status
+        super().__init__(BUSY_REASONS[status])
+
 
 class FurnaceState(BaseModel):
     status: Status = "idle"
@@ -155,8 +172,8 @@ class FurnaceSimulator:
 
     # ---- 스케줄 제어 ----
     def _require_free(self) -> None:
-        if self._status in ("running", "paused", "cleaning", "night", "vacuum_test"):
-            raise ValueError(f"furnace is busy: {self._status}")
+        if self._status in BUSY_REASONS:
+            raise FurnaceBusyError(self._status)
 
     def _begin(self, stages: list[Stage], schedule: Schedule | None, status: Status) -> None:
         self._schedule = schedule
