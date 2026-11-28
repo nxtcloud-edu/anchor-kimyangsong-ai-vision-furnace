@@ -123,8 +123,9 @@ export function ScheduleList({ schedules, selectedId, onSelect, onOpen, onToggle
         <Section title="전체 스케줄" count={schedules.length}>
           {folders.map((f) => {
             const inFolder = all.filter((s) => s.folder === f)
+            const holdsSelection = inFolder.some((s) => s.id === selectedId)
             return (
-              <Section key={f} title={f} count={inFolder.length} level={1} defaultOpen={false}>
+              <Section key={`${f}-${holdsSelection}`} title={f} count={inFolder.length} level={1} defaultOpen={holdsSelection}>
                 {inFolder.map(item)}
               </Section>
             )

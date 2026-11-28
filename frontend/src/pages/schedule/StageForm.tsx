@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import type { Stage } from '../../api/types'
 import { Button } from '../../components/Button'
-import { validateStage } from '../../domain/stages'
+import { validateStage, type StageField } from '../../domain/stages'
 import './StageForm.css'
-
-export type StageField = 'target' | 'rate' | 'hold'
 
 type Props = {
   title: string

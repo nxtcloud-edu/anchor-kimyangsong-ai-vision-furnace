@@ -8,6 +8,9 @@ export const MAX_TARGET_C = 1560
 export const STAGE_TABS = ['시작', '가열 1', '가열 2', '가열 3', '가열 4', '냉각 1', '냉각 2', '오픈 온도'] as const
 export type StageTab = (typeof STAGE_TABS)[number]
 
+/** The editable values of a stage (graph chips and StageForm fields). */
+export type StageField = 'target' | 'rate' | 'hold'
+
 export type HeatCount = 1 | 2 | 3 | 4
 export const HEAT_COUNTS: HeatCount[] = [1, 2, 3, 4]
 

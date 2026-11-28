@@ -3,6 +3,7 @@
   flex-direction: column;
   gap: 8px;
   max-height: 420px;
+  overflow-y: auto;
 }
 .picker__item {
   height: 58px;

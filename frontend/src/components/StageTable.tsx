@@ -1,6 +1,6 @@
-import type { Stage } from '../../api/types'
-import { DASH, formatRate, formatTemp, stageLabel } from '../../domain/format'
-import { formatHMS } from '../../domain/profile'
+import type { Stage } from '../api/types'
+import { DASH, formatRate, formatTemp, stageLabel } from '../domain/format'
+import { formatHMS } from '../domain/profile'
 import './StageTable.css'
 
 type Props = { stages: Stage[]; currentIndex?: number }

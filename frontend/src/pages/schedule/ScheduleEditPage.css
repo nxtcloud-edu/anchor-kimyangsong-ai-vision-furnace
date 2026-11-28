@@ -75,9 +75,9 @@
   color: var(--warn);
 }
 .sedit-tab:disabled {
-  border: 1px dashed #2b3947;
+  border-color: #1b252e; /* refs 005/006: missing stages are barely outlined */
   background: #121820;
-  color: #4e5965;
+  color: #4d5964;
   cursor: default;
 }
 .sedit-fields {

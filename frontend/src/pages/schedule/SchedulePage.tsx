@@ -23,6 +23,15 @@ import './SchedulePage.css'
 
 const START_CONFIRM_SECONDS = 5
 
+function PencilIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+      <path d="M2 14l.8-3.6L10.9 2.3a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L5.6 13.2Z" />
+      <path d="m9.4 3.8 2.8 2.8" />
+    </svg>
+  )
+}
+
 function ExpandIcon() {
   return (
     <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -156,9 +165,17 @@ export function SchedulePage() {
         </div>
 
         <div className="sched-graph">
-          <ScheduleGraphEditor stages={stages} onChange={(next) => edit({ stages: next })}>
+          <ScheduleGraphEditor key={current?.id ?? 'none'} stages={stages} onChange={(next) => edit({ stages: next })}>
             <Button variant="primary" className="sched-graph__btn sched-graph__save" disabled={!current || error !== null} onClick={onSave}>
               저장
+            </Button>
+            <Button
+              className="sched-graph__btn sched-graph__edit"
+              disabled={current?.id == null}
+              onClick={() => navigate(`/schedule/${current!.id}/edit`)}
+            >
+              <PencilIcon />
+              수정
             </Button>
             <Button className="sched-graph__btn sched-graph__all" disabled={!current} onClick={() => setProtocol(true)}>
               <ExpandIcon />

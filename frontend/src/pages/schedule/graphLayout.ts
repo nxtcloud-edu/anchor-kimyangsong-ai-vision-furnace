@@ -1,6 +1,5 @@
 import type { Stage } from '../../api/types'
-import { maxTemp } from '../../domain/stages'
-import type { StageField } from './StageForm'
+import { maxTemp, type StageField } from '../../domain/stages'
 
 /**
  * Schematic layout of the schedule graph (ref 017). The x axis is not time: every plateau and ramp

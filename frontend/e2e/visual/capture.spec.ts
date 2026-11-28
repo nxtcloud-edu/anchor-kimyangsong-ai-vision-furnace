@@ -88,6 +88,12 @@ test('017 chip opens the stage form popover', async ({ page }) => {
   await openWithTemp(page, '/schedule')
   await page.getByRole('button', { name: 'T2 온도 1530°C' }).click()
   await expect(page.getByRole('form')).toBeVisible()
+  // The scrim covers the whole stage: the heat-count buttons and the list cannot be tapped.
+  for (const name of ['1단', '고투명 1500']) {
+    const box = (await page.getByRole('button', { name, exact: true }).first().boundingBox())!
+    const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [box.x + box.width / 2, box.y + box.height / 2])
+    expect(hit).toBe('graph__scrim')
+  }
   await capture(page, '017-popover')
   await page.getByRole('button', { name: '취소' }).click()
   await expect(page.getByRole('form')).toHaveCount(0)

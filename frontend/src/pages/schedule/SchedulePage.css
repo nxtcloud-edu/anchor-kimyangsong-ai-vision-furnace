@@ -119,6 +119,13 @@
   width: 112px;
   height: 52px;
 }
+.sched-graph__edit {
+  left: 8px;
+  top: 7px;
+  width: 104px;
+  height: 52px;
+  gap: 8px;
+}
 .sched-graph__all {
   left: 763px;
   top: 7px;

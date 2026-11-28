@@ -38,7 +38,11 @@ const fmt = (v: number) => String(Math.round(v * 100) / 100)
  * value chips (rate / temperature / hold) beside them. Tapping a chip opens the StageForm popover.
  */
 export function ScheduleGraphEditor({ stages, onChange, children }: Props) {
-  const [editing, setEditing] = useState<GraphChip | null>(null)
+  // The popover belongs to the stage list it was opened on; any other change (heat count, another
+  // schedule, a reload) closes it so it can never edit a stage that moved or vanished.
+  const [opened, setOpened] = useState<{ chip: GraphChip; stages: Stage[] } | null>(null)
+  const editing = opened && opened.stages === stages ? opened.chip : null
+  const setEditing = (chip: GraphChip | null) => setOpened(chip && { chip, stages })
   const layout = layoutGraph(stages)
 
   const rows: Row[] = layout.vertices.map((v, i) => {

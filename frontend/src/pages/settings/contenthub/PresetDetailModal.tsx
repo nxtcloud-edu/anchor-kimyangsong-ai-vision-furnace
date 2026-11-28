@@ -3,7 +3,7 @@ import { Button } from '../../../components/Button'
 import { Modal } from '../../../components/Modal'
 import { formatTemp } from '../../../domain/format'
 import { formatHM, maxTemp, totalMinutes } from '../../../domain/stages'
-import { StageTable } from '../../home/StageTable'
+import { StageTable } from '../../../components/StageTable'
 import './PresetDetailModal.css'
 
 type Props = { preset: ContentPreset | null; onClose: () => void; onDownload: (p: ContentPreset) => void }

@@ -1,7 +1,7 @@
 import type { Schedule } from '../../api/types'
 import { Button } from '../../components/Button'
 import { Modal } from '../../components/Modal'
-import { StageTable } from './StageTable'
+import { StageTable } from '../../components/StageTable'
 import './ProtocolModal.css'
 
 type Props = { schedule: Schedule | undefined; open: boolean; currentIndex?: number; onClose: () => void }
