@@ -116,6 +116,7 @@ export function CameraPage() {
     // Entering or leaving 양품·불량 drops the target, so re-entry never crops a stale box.
     if (m !== mode) setSelectedId(undefined)
     setMode(m)
+    setAiOn(true) // tapping a mode button turns AI 표시 on (the first entry still shows the 014 shell)
     setPanelOpen(true)
   }
   const toggleAi = (on: boolean) => {

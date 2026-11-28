@@ -138,8 +138,8 @@ async function frameLoaded(page: Page) {
 }
 
 async function aiOn(page: Page, mode: '객체 검출' | '양품·불량' | '적층 높이') {
+  // Tapping a mode button turns AI 표시 on.
   await page.getByRole('button', { name: mode, exact: true }).click()
-  await page.getByRole('switch', { name: 'AI 표시' }).click()
 }
 
 const card = (page: Page) => page.locator('.cam__side').getByRole('status')

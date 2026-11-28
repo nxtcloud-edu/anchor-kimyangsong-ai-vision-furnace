@@ -43,10 +43,12 @@ docker compose down
 |---|---|
 | `DEMO_PANEL=1` | `/api/demo/*`와 시연 패널을 연다. 없으면 모두 404 |
 | `BASIC_AUTH_USER` / `BASIC_AUTH_PASS` | 둘 다 설정하면 전체 경로에 기본 인증. 비어 있으면 꺼짐 |
-| `DB_URL` | DB 위치 (기본 메모리 `sqlite://`) |
+| `DB_URL` | DB 위치. 실효 기본값은 `backend/config.yaml`의 파일 DB `sqlite:///./furnace.db` (코드 기본값 메모리 `sqlite://`는 config.yaml이 없을 때만). Docker는 `sqlite:////app/data/furnace.db` |
 | `SAMPLES_DIR` | 샘플 폴더 |
 | `CALIB_PATH` | 적층 캘리브레이션 (기본 `SAMPLES_DIR/stack_calib.json`) |
 | `STATIC_DIR` | 프론트 빌드 결과. 지정하면 `/`에서 SPA를 서빙 |
+
+`compose.yaml`은 `DEMO_PANEL`을 기본 1로 켠다(시연용이 아니면 `DEMO_PANEL=0`). 기본 인증은 `BASIC_AUTH_USER`와 `BASIC_AUTH_PASS`를 **둘 다** 설정해야만 켜진다.
 
 우선순위는 환경변수 > `backend/config.yaml` > 기본값이다.
 
@@ -54,8 +56,9 @@ docker compose down
 
 - 시연 패널: `Shift+D`로 열고 닫는다. 주소에 `?demo=1`을 붙이면 처음부터 열린다. 브라우저 우측 하단에 고정되고 **1280×800 스테이지 밖**이라서 스테이지만 녹화하면 보이지 않는다. `DEMO_PANEL=1`이 아니면 패널은 나타나지 않는다.
 - 패널 기능: 시나리오 버튼 6개, 배속 ×1 / ×10 / ×60 / ×600, 다음 단계로 건너뛰기.
+- 카메라 화면: 처음 들어오면 AI 표시가 꺼진 기본 화면(014)이다. 모드 버튼(객체 검출 / 양품·불량 / 적층 높이)을 누르면 AI 표시가 **자동으로 켜지고**, 오른쪽 AI 표시 스위치로 다시 끌 수 있다.
 - 추천 녹화 순서:
-  1. 정상 트레이 — `tray_pre_sinter`, 카메라 화면에서 객체 검출
+  1. 정상 트레이 — `tray_pre_sinter`, 카메라 화면(`/settings/camera`)에서 객체 검출 버튼을 누른다
   2. 손 — `hand_in_chamber`, 어느 화면에서든 상단에 "경보 — 손 감지"
   3. 양품/불량 — `tray_post_sinter`, 양품·불량 모드에서 물체를 눌러 판정 확인
   4. 적층 3종 — `stack_ok`, `stack_too_tall`, `stack_off_seat`, 적층 높이 모드
@@ -174,19 +177,22 @@ HTTP 오류, 타임아웃, 스키마 불일치는 모두 "모델 응답 오류"�
 
 ```python
 # backend/tests/vision/test_my_model.py
+from tests.vision.conftest import blank_frame, frame_for   # 헬퍼 함수 (픽스처 아님)
 from tests.vision.contract_suite import check_detector, check_quality, check_stack
 
-def test_my_detector(frame):                 # tests/vision/conftest.py 의 frame 픽스처
+# frame_for(store, key): 미니 샘플 `<key>`("tray", "stack")의 소스 이미지로 Frame을 만든다. store 픽스처는 conftest.py가 제공한다.
+def test_my_detector(store):
     from mypkg.yolo import YoloDetector
+    frame = frame_for(store, "tray")
     result = check_detector(YoloDetector(weights="/models/aivex.pt"), frame)
     assert result.output.objects
 
-def test_my_http_detector(frame):
+def test_my_http_detector():
     from app.vision.adapters.http import HttpDetector
-    check_detector(HttpDetector("http://localhost:9000"), frame)
+    check_detector(HttpDetector("http://localhost:9000"), blank_frame(w=1280, h=720))
 ```
 
-`check_quality`에는 `roi_of`가 설정된 ROI 프레임을, `check_stack`에는 적층 장면 프레임을 넘긴다. 실행: `cd backend && uv run pytest tests/vision/test_my_model.py -q`.
+`store` 픽스처는 `backend/tests/fixtures/mini`(테스트용 미니 샘플)를 가리킨다. 실제 `samples/`로 검증하려면 `FixtureStore(Path("../samples"))`를 직접 만들어 `frame_for`에 넘긴다. `check_quality`에는 `roi_of`가 설정된 ROI 프레임을, `check_stack`에는 적층 장면 프레임을 넘긴다. 실행: `cd backend && uv run pytest tests/vision/test_my_model.py -q`.
 
 ## 5. 샘플·캘리브레이션 교체
 

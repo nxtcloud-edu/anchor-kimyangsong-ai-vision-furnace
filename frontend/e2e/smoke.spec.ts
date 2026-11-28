@@ -12,7 +12,6 @@ test('camera stack mode shows TOO TALL', async ({ page, request }) => {
   await request.post('/api/demo/scenario', { data: { name: 'stack_too_tall' } })
   await page.goto('/settings/camera')
   await page.getByRole('button', { name: '적층 높이' }).click()
-  await page.getByRole('switch', { name: 'AI 표시' }).click()
   await expect(page.getByText('경보 — TOO TALL')).toBeVisible({ timeout: 10_000 })
 })
 

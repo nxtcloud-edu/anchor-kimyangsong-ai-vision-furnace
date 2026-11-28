@@ -74,7 +74,6 @@ function renderPage() {
 test('re-entering 양품·불량 never reuses the previous target', async () => {
   renderPage()
   fireEvent.click(screen.getByRole('button', { name: '양품·불량' }))
-  fireEvent.click(screen.getByRole('switch', { name: 'AI 표시' }))
   fireEvent.click(await screen.findByRole('button', { name: /^#3 / }))
   expect(await screen.findByText('판정: 불량')).toBeInTheDocument()
   expect(runs).toContainEqual({ mode: 'quality', target_object_id: 3 })
@@ -85,4 +84,15 @@ test('re-entering 양품·불량 never reuses the previous target', async () => 
   expect(screen.getByText('판정할 보철물을 누르세요')).toBeInTheDocument()
   expect(screen.queryByText('판정: 불량')).toBeNull()
   expect(runs.filter((r) => (r as { mode: string }).mode === 'quality')).toHaveLength(1)
+})
+
+test('tapping a mode button turns AI 표시 on; the user can switch it off again', async () => {
+  renderPage()
+  const ai = screen.getByRole('switch', { name: 'AI 표시' })
+  expect(ai).toHaveAttribute('aria-checked', 'false')
+  fireEvent.click(screen.getByRole('button', { name: '객체 검출' }))
+  expect(ai).toHaveAttribute('aria-checked', 'true')
+  await act(async () => {})
+  fireEvent.click(ai)
+  expect(ai).toHaveAttribute('aria-checked', 'false')
 })

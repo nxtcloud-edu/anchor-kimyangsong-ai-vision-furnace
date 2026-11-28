@@ -6,11 +6,10 @@ import { DemoPanel } from './DemoPanel'
 const SCENARIOS = ['tray_pre_sinter', 'tray_post_sinter', 'hand_in_chamber', 'stack_ok', 'stack_too_tall', 'stack_off_seat']
 
 function mockFetch(demoEnabled: boolean) {
-  const fn = vi.fn(async (url: string, init?: RequestInit) => {
+  const fn = vi.fn(async (url: string, _init?: RequestInit) => {
     if (!demoEnabled) return new Response('{"detail":"Not Found"}', { status: 404 })
     if (url === '/api/demo/scenarios') return new Response(JSON.stringify(SCENARIOS), { status: 200 })
     return new Response('{}', { status: 200 })
-    void init
   })
   vi.stubGlobal('fetch', fn)
   return fn
