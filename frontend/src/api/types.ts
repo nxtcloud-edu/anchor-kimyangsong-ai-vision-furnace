@@ -25,3 +25,7 @@ export type StackCalib = S['StackCalib']
 export type BBox = DetectedObject['bbox']
 export type Crucible = S['Crucible']
 export type ModelsInfo = S['ModelsInfo']
+
+// Content hub
+export type ContentPreset = S['ContentPreset']
+export type ContentHubList = S['ContentHubList']

@@ -9,10 +9,13 @@ import './TopBar.css'
 
 type NavTab = { label: string; to: string; icon: ReactNode; match: (path: string) => boolean }
 
+/** The schedule edit/add forms are settings-style screens (refs 005/006 highlight 설정). */
+const isScheduleForm = (p: string) => p === '/schedule/new' || /^\/schedule\/[^/]+\/edit$/.test(p)
+
 const TABS: NavTab[] = [
   { label: '홈', to: '/', icon: <HomeIcon />, match: (p) => p === '/' },
-  { label: '스케줄', to: '/schedule', icon: <ScheduleIcon />, match: (p) => p.startsWith('/schedule') },
-  { label: '설정', to: DEFAULT_SETTINGS_PATH, icon: <GearIcon />, match: (p) => p.startsWith('/settings') },
+  { label: '스케줄', to: '/schedule', icon: <ScheduleIcon />, match: (p) => p.startsWith('/schedule') && !isScheduleForm(p) },
+  { label: '설정', to: DEFAULT_SETTINGS_PATH, icon: <GearIcon />, match: (p) => p.startsWith('/settings') || isScheduleForm(p) },
 ]
 
 const CONN_LABEL: Record<Connection, string> = {

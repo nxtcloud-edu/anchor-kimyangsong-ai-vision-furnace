@@ -1,0 +1,170 @@
+.sedit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+.sedit-top {
+  position: absolute;
+  left: 24px;
+  top: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.sedit-top--name {
+  left: 627px;
+}
+.sedit-top__label {
+  color: #dde2e7;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 19px;
+}
+.sedit-input {
+  height: 57px;
+  padding: 0 18px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  background: var(--input);
+  font-size: 19px;
+  font-weight: 500;
+  outline: none;
+}
+.sedit-input:focus {
+  border-color: var(--accent);
+}
+.sedit-input--short {
+  width: 433px;
+}
+.sedit-input--name {
+  width: 591px;
+}
+.sedit-pick.btn {
+  position: absolute;
+  left: 465px;
+  top: 50px;
+  width: 150px;
+  min-height: 0;
+  height: 57px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 760;
+}
+.sedit-tabs {
+  position: absolute;
+  left: 24px;
+  top: 118px;
+  display: flex;
+  gap: 8px;
+}
+.sedit-tab {
+  width: 142px;
+  height: 65px;
+  border: 1px solid #2b3947;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: #dde2e7;
+  font-size: 16px;
+  font-weight: 760;
+}
+.sedit-tab[aria-selected='true'] {
+  border: 2px solid var(--warn);
+  background: #21211e;
+  color: var(--warn);
+}
+.sedit-tab:disabled {
+  border: 1px dashed #2b3947;
+  background: #121820;
+  color: #4e5965;
+  cursor: default;
+}
+.sedit-fields {
+  position: absolute;
+  left: 24px;
+  top: 194px;
+  display: flex;
+  gap: 10px;
+}
+.sedit-card {
+  position: relative;
+  width: 283px;
+  height: 238px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.sedit-card--stage {
+  width: 316px;
+}
+.sedit-card--off {
+  background: #121820;
+}
+.sedit-card__label {
+  position: absolute;
+  left: 17px;
+  top: 68px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.sedit-card__label small {
+  font-size: 13px;
+}
+.sedit-card--off .sedit-card__label {
+  color: #5d6873;
+}
+.sedit-card__value--static,
+.sedit-input--num {
+  position: absolute;
+  left: 17px;
+  top: 100px;
+  width: calc(100% - 34px);
+  height: 70px;
+  padding: 0 19px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  background: var(--input);
+  font-size: 24px;
+  font-weight: 760;
+}
+.sedit-card__value--static {
+  display: flex;
+  align-items: center;
+}
+.sedit-input--num:disabled {
+  border-color: #2e3946;
+  background: #141b24;
+  color: #66707b;
+}
+.sedit-hint {
+  position: absolute;
+  left: 24px;
+  top: 472px;
+  margin: 0;
+  color: #73808d;
+  font-size: 16px;
+}
+.sedit-hint--error {
+  color: var(--danger);
+  font-weight: 600;
+}
+.sedit-btn.btn {
+  position: absolute;
+  top: 444px;
+  min-height: 0;
+  height: 64px;
+  padding: 0;
+  font-size: 21px;
+  font-weight: 780;
+}
+.sedit-btn--revert {
+  right: 192px;
+  min-width: 115px;
+  padding: 0 25px !important;
+}
+.sedit-btn--save {
+  right: 24px;
+  width: 158px;
+}

@@ -10,7 +10,7 @@ export function SettingsRoute() {
   if (!page) return <Navigate to={DEFAULT_SETTINGS_PATH} replace />
   const Body = page.component
   return (
-    <SettingsLayout title={page.title} subtitle={page.subtitle}>
+    <SettingsLayout title={page.title} subtitle={page.subtitle} tall={page.tall}>
       {Body && <Body />}
     </SettingsLayout>
   )

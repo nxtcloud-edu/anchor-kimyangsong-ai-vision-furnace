@@ -1,0 +1,11 @@
+.preset-modal {
+  width: 738px;
+}
+.preset-modal .modal__body {
+  padding: 18px 26px 24px;
+}
+.preset-modal__meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 18px;
+}

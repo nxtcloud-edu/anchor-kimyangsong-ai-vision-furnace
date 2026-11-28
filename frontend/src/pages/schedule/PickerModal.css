@@ -1,0 +1,22 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+}
+.picker__item {
+  height: 58px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+}
+.picker__item[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--surface-active);
+  color: var(--accent);
+}

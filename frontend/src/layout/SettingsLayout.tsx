@@ -8,18 +8,18 @@ import './SettingsLayout.css'
 
 const TAB_ITEMS = SETTINGS_TABS.map((t) => ({ key: t.key, label: t.label, to: t.path, icon: SETTINGS_TAB_ICONS[t.key] }))
 
-type Props = { title: string; subtitle: string; children?: ReactNode }
+type Props = { title: string; subtitle: string; children?: ReactNode; /** ‹ 닫기 target; home by default. */ onClose?: () => void; tall?: boolean }
 
 /** Settings page frame: title, subtitle, ‹ 닫기 (back to home), scrolling tab row, body area. */
-export function SettingsLayout({ title, subtitle, children }: Props) {
+export function SettingsLayout({ title, subtitle, children, onClose, tall = false }: Props) {
   const navigate = useNavigate()
   const { tab } = useParams()
   return (
-    <div className="settings">
+    <div className={tall ? 'settings settings--tall' : 'settings'}>
       <div className="settings__head">
         <h1 className="settings__title">{title}</h1>
         <p className="settings__subtitle">{subtitle}</p>
-        <Button className="settings__close" onClick={() => navigate('/')}>
+        <Button className="settings__close" onClick={onClose ?? (() => navigate('/'))}>
           ‹ 닫기
         </Button>
       </div>

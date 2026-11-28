@@ -1,16 +1,19 @@
 import type { ComponentType } from 'react'
 import { CameraPage } from './camera/CameraPage'
+import { ContentHubPage } from './contenthub/ContentHubPage'
 
 export type SettingsPage = {
   title: string
   subtitle: string
   /** Body rendered inside SettingsLayout; null until the screen is implemented. */
   component: ComponentType | null
+  /** Taller header variant (refs 015/016: tab row at y 178–252 instead of 169–240). */
+  tall?: boolean
 }
 
 /** Registry mapping /settings/:tab to page copy (from the reference screens) and its body component. */
 export const SETTINGS_PAGES: Record<string, SettingsPage> = {
-  contenthub: { title: '콘텐츠허브', subtitle: '제품 콘텐츠(스케줄)를 검색하고 장비로 다운로드합니다.', component: null },
+  contenthub: { title: '콘텐츠허브', subtitle: '제품 콘텐츠(스케줄)를 검색하고 장비로 다운로드합니다.', component: ContentHubPage, tall: true },
   system: { title: '시스템 환경설정', subtitle: '장비의 기본 환경과 스케줄 데이터를 관리합니다.', component: null },
   camera: { title: '카메라', subtitle: '챔버 내부 영상과 카메라 연결 상태를 확인합니다.', component: CameraPage },
   network: { title: '네트워크 설정', subtitle: 'Wi-Fi를 관리하고 주변 무선 네트워크에 연결합니다.', component: null },

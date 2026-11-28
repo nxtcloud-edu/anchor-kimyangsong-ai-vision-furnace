@@ -22,6 +22,12 @@ async function open(page: Page, path: string) {
   await page.evaluate(() => document.fonts.ready)
 }
 
+/** Like open(), for screens whose top bar shows the furnace temperature (wait for the first WS tick). */
+async function openWithTemp(page: Page, path: string) {
+  await open(page, path)
+  await expect(page.locator('.topbar__temp')).toHaveText(/^\d+°C$/)
+}
+
 async function capture(page: Page, name: string) {
   await page.getByTestId('stage').screenshot({ path: `${OUT}${name}.png`, animations: 'disabled' })
 }
@@ -67,6 +73,44 @@ test('018 start-confirm modal over home', async ({ page }) => {
   await capture(page, '018')
   await page.getByRole('button', { name: '취소' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+// ── 스케줄 (017) · 수정/추가 (005/006) · 콘텐츠허브 (015) ──────────────────
+test('017 schedule (지르코니아 표준 1530, 2단)', async ({ page }) => {
+  await openWithTemp(page, '/schedule')
+  await expect(page.getByLabel('스케줄 이름')).toHaveValue('지르코니아 표준 1530')
+  await expect(page.getByRole('button', { name: '2단' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'T2 온도 1530°C' })).toBeVisible()
+  await capture(page, '017')
+})
+
+test('017 chip opens the stage form popover', async ({ page }) => {
+  await openWithTemp(page, '/schedule')
+  await page.getByRole('button', { name: 'T2 온도 1530°C' }).click()
+  await expect(page.getByRole('form')).toBeVisible()
+  await capture(page, '017-popover')
+  await page.getByRole('button', { name: '취소' }).click()
+  await expect(page.getByRole('form')).toHaveCount(0)
+})
+
+test('005 schedule edit', async ({ page }) => {
+  await openWithTemp(page, '/schedule/1/edit')
+  await expect(page.getByRole('heading', { name: '스케줄 수정' })).toBeVisible()
+  await expect(page.getByLabel('목표 온도')).toHaveValue('10')
+  await capture(page, '005')
+})
+
+test('006 schedule add', async ({ page }) => {
+  await openWithTemp(page, '/schedule/new')
+  await expect(page.getByRole('heading', { name: '스케줄 추가' })).toBeVisible()
+  await expect(page.getByLabel('스케줄 이름')).toHaveValue('새 스케줄')
+  await capture(page, '006')
+})
+
+test('015 content hub', async ({ page }) => {
+  await openWithTemp(page, '/settings/contenthub')
+  await expect(page.getByRole('article')).toHaveCount(3)
+  await capture(page, '015')
 })
 
 // ── 카메라 / AI 비전 (014 + demo video modes) ─────────────────────────────

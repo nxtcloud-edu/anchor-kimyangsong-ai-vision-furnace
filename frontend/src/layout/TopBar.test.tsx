@@ -62,7 +62,16 @@ test('TopBar shows ko-KR 12h clock', () => {
 })
 
 test('TopBar highlights the active tab', () => {
-  renderBar('/schedule/new')
+  renderBar('/schedule')
   expect(screen.getByRole('link', { name: /스케줄/ })).toHaveAttribute('aria-current', 'page')
   expect(screen.getByRole('link', { name: /홈/ })).not.toHaveAttribute('aria-current')
+})
+
+test('schedule edit/add forms highlight 설정 (refs 005/006)', () => {
+  for (const path of ['/schedule/new', '/schedule/1/edit']) {
+    const { unmount } = renderBar(path)
+    expect(screen.getByRole('link', { name: /설정/ })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: /스케줄/ })).not.toHaveAttribute('aria-current')
+    unmount()
+  }
 })

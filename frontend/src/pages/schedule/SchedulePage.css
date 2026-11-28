@@ -1,0 +1,138 @@
+.sched {
+  position: absolute;
+  inset: 0;
+}
+.sched-main {
+  position: absolute;
+  left: 327px;
+  top: 11px;
+  width: 934px;
+  height: 696px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel), var(--panel-end));
+}
+.sched-field {
+  position: absolute;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.sched-field__label {
+  height: 27px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.sched-field--name {
+  left: 16px;
+}
+.sched-field--heat {
+  left: 311px;
+}
+.sched-name {
+  width: 283px;
+  height: 61px;
+  padding: 0 18px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  background: var(--input);
+  font-size: 26px;
+  font-weight: 760;
+  letter-spacing: -0.2px;
+  outline: none;
+}
+.sched-name:focus {
+  border-color: var(--accent);
+}
+.sched-heat {
+  display: flex;
+  gap: 6px;
+}
+.sched-heat__btn {
+  width: 76px;
+  height: 61px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: #c3cad2;
+  font-size: 22px;
+  font-weight: 760;
+}
+.sched-heat__btn[aria-pressed='true'] {
+  border: 2px solid var(--warn);
+  background: #21211e;
+  color: var(--warn);
+}
+.sched-heat__btn:disabled {
+  opacity: 0.45;
+}
+.sched-stat {
+  position: absolute;
+  top: 11px;
+  display: flex;
+  flex-direction: column;
+  height: 88px;
+  padding: 16px 0 0 17px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.sched-stat--max {
+  left: 643px;
+  width: 134px;
+}
+.sched-stat--total {
+  left: 785px;
+  width: 133px;
+}
+.sched-stat__label {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.sched-stat__value {
+  margin-top: 7px;
+  font-size: 26px;
+  font-weight: 780;
+  letter-spacing: -0.2px;
+}
+.sched-stat--max .sched-stat__value {
+  color: var(--danger);
+}
+.sched-graph {
+  position: absolute;
+  left: 16px;
+  top: 111px;
+}
+.sched-graph__btn.btn {
+  position: absolute;
+  z-index: 3;
+  min-height: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 760;
+}
+.sched-graph__save {
+  left: 643px;
+  top: 7px;
+  width: 112px;
+  height: 52px;
+}
+.sched-graph__all {
+  left: 763px;
+  top: 7px;
+  width: 128px;
+  height: 52px;
+  gap: 8px;
+}
+.sched-graph__start {
+  left: 369px;
+  top: 484px;
+  width: 160px;
+  height: 56px;
+  gap: 9px;
+}
+.sched-graph__btn.btn--primary:disabled {
+  opacity: 0.5;
+}

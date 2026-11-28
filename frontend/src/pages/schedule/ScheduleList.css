@@ -1,0 +1,207 @@
+.sched-list {
+  position: absolute;
+  left: 18px;
+  top: 11px;
+  width: 296px;
+  height: 696px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel), var(--panel-end));
+}
+.sched-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 59px;
+  padding: 16px 16px 0 17px;
+}
+.sched-list__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 780;
+}
+.sched-list__total {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.sched-list__actions {
+  display: flex;
+  gap: 9px;
+  padding: 0 13px;
+}
+.sched-list__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 130px;
+  height: 59px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 20px;
+  font-weight: 760;
+}
+.sched-list__btn--delete {
+  color: #ff8b8b;
+}
+.sched-list__btn--delete svg {
+  color: #f26a6a;
+}
+.sched-list__btn:disabled {
+  opacity: 0.45;
+}
+.sched-list__btn:active:not(:disabled) {
+  filter: brightness(1.2);
+}
+.sched-list__tree {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 16px;
+  padding: 0 12px 12px 27px;
+  scrollbar-width: none;
+}
+.sched-list__tree::-webkit-scrollbar {
+  display: none;
+}
+
+.sched-section__head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: none;
+  font-size: 18px;
+  font-weight: 760;
+  text-align: left;
+}
+.sched-section--l0 + .sched-section--l0 {
+  margin-top: 8px;
+}
+.sched-section__caret {
+  width: 0;
+  height: 0;
+  margin-right: 11px;
+  border-style: solid;
+  border-width: 6px 0 6px 11px;
+  border-color: transparent transparent transparent #a7b2be;
+}
+.sched-section__caret--open {
+  border-width: 11px 6px 0 6px;
+  border-color: #a7b2be transparent transparent transparent;
+}
+.sched-section__star {
+  margin-right: 8px;
+  color: var(--warn);
+  font-size: 19px;
+}
+.sched-section__title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sched-section__count {
+  min-width: 28px;
+  height: 22px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: #1d2732;
+  color: #a7b2be;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.sched-section--l1 {
+  margin-top: 0;
+}
+.sched-section--l1 > .sched-section__head {
+  height: 40px;
+  padding-left: 28px;
+  font-size: 17px;
+}
+.sched-section--l1 .sched-section__caret {
+  margin-right: 12px;
+  border-width: 6px 0 6px 11px;
+  border-color: transparent transparent transparent #a7b2be;
+}
+.sched-section--l1 .sched-section__caret--open {
+  border-width: 11px 6px 0 6px;
+  border-color: #a7b2be transparent transparent transparent;
+}
+.sched-section__items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+}
+.sched-section--l1 .sched-section__items {
+  padding-left: 10px;
+}
+
+.sched-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 55px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+.sched-item--selected {
+  border-color: #1a8382;
+  background: #0f252a;
+}
+.sched-item__pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0 0 13px;
+  border: 0;
+  background: none;
+  color: #c3cad2;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: left;
+}
+.sched-item--selected .sched-item__pick {
+  color: var(--accent);
+}
+.sched-item__radio {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-right: 11px;
+  border: 2px solid #5f6b77;
+  border-radius: 50%;
+}
+.sched-item--selected .sched-item__radio {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 4px, transparent 4.5px);
+}
+.sched-item__name {
+  max-width: 152px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sched-item__star {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 100%;
+  margin-right: 1px;
+  border: 0;
+  background: none;
+}
