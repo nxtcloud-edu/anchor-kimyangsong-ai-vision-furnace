@@ -27,12 +27,13 @@ class CameraManager:
             raise ValueError(f"unknown scenario: {key}")
         self.current_key = key
 
-    def read(self) -> Frame:
+    def read(self, remember: bool = True) -> Frame:
         key = self.current_key
         if key not in self._sources:
             self._sources[key] = FileSource(self._store.source_path(key), key)
         frame = self._sources[key].read()
-        self.remember(frame)
+        if remember:
+            self.remember(frame)
         return frame
 
     def remember(self, frame: Frame) -> None:

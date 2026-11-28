@@ -92,10 +92,20 @@ class VisionService:
     async def _set_hand(self, value: bool) -> None:
         if value != self.hand_alert:
             self.hand_alert = value
-            await self._broadcast({"type": "alarm", "data": {"hand": value}})
+            await self._safe_broadcast({"type": "alarm", "data": {"hand": value}})
+
+    async def _safe_broadcast(self, msg: dict) -> None:
+        try:
+            await self._broadcast(msg)
+        except Exception:
+            log.exception("broadcast failed")
 
     async def run(self, mode: Mode, target_object_id: int | None = None) -> VisionEvent:
-        frame = self.camera.read()
+        try:
+            frame = self.camera.read()
+        except Exception:
+            log.exception("camera read failed")
+            return self._error(mode, "", MODEL_ERROR)
         try:
             event = await self._run(mode, frame, target_object_id)
         except (ValidationError, ModelResponseError, ValueError) as exc:
@@ -108,7 +118,7 @@ class VisionService:
             self.latest[mode] = event
             if mode == "detection":
                 await self._set_hand(event.judgement.hand_alert)
-            await self._broadcast({"type": "vision", "data": event.model_dump(mode="json")})
+            await self._safe_broadcast({"type": "vision", "data": event.model_dump(mode="json")})
         return event
 
     async def _run(self, mode: Mode, frame: Frame, target: int | None) -> VisionEvent:
@@ -125,7 +135,14 @@ class VisionService:
             det = await self.run("detection")
             if det.error:
                 return det.model_copy(update={"mode": "quality"})
-        source = self.camera.get_frame(det.frame_id) or frame
+        source = self.camera.get_frame(det.frame_id)
+        if source is None:  # detection frame evicted: never crop a different frame
+            det = await self.run("detection")
+            if det.error:
+                return det.model_copy(update={"mode": "quality"})
+            source = self.camera.get_frame(det.frame_id)
+            if source is None:
+                return self._error(mode, frame.id, MODEL_ERROR)
         obj = next((o for o in det.result.output.objects if o.id == target), None)
         if target is None or obj is None or obj.kind == "hand":
             return self._error(mode, frame.id, TARGET_MISSING)
@@ -136,7 +153,7 @@ class VisionService:
 
     # -- hand watch ------------------------------------------------------
     async def hand_watch_once(self) -> None:
-        frame = self.camera.read()
+        frame = self.camera.read(remember=False)
         try:
             _, summary = await self._detect(frame)
         except Exception as exc:
@@ -146,7 +163,10 @@ class VisionService:
 
     async def _loop(self) -> None:
         while True:
-            await self.hand_watch_once()
+            try:
+                await self.hand_watch_once()
+            except Exception:
+                log.exception("hand watch iteration failed")
             await asyncio.sleep(self._interval)
 
     def start(self) -> None:

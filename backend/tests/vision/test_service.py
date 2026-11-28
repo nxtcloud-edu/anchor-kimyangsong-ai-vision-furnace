@@ -141,3 +141,71 @@ def test_speed_values_and_skip(env):
     demo.skip()
     assert speeds == [60, "skip"]
     assert "hand_in_chamber" in demo.scenarios()
+
+
+async def test_loop_survives_camera_and_broadcast_errors():
+    service, sent, demo, _ = make()
+    demo.set_scenario("hand_in_chamber")
+    real_read, real_bc = service.camera.read, service._broadcast
+    calls = {"read": 0, "bc": 0}
+
+    def flaky_read(*a, **k):
+        calls["read"] += 1
+        if calls["read"] == 1:
+            raise RuntimeError("camera down")
+        return real_read(*a, **k)
+
+    async def flaky_bc(msg):
+        calls["bc"] += 1
+        if calls["bc"] == 1:
+            raise RuntimeError("ws down")
+        await real_bc(msg)
+
+    service.camera.read = flaky_read
+    service._broadcast = flaky_bc
+    service.start()
+    await asyncio.sleep(0.3)
+    await service.stop()
+    assert service.hand_alert is True and calls["read"] > 2
+
+
+async def test_run_never_raises_on_read_or_broadcast_failure():
+    service, _, _, _ = make()
+
+    async def bad_bc(msg):
+        raise RuntimeError("ws down")
+
+    service._broadcast = bad_bc
+    ev = await service.run("detection")
+    assert ev.error is None and ev.judgement is not None and "detection" in service.latest
+
+    def bad_read(*a, **k):
+        raise RuntimeError("camera down")
+
+    service.camera.read = bad_read
+    ev = await service.run("detection")
+    assert ev.error == "모델 응답 오류"
+
+
+async def test_hand_watch_does_not_evict_detection_frame():
+    service, _, demo, _ = make()
+    demo.set_scenario("tray_post_sinter")
+    ev = await service.run("detection")
+    for _ in range(15):
+        await service.hand_watch_once()
+    assert service.camera.get_frame(ev.frame_id) is not None
+
+
+async def test_quality_reruns_detection_when_frame_evicted():
+    service, _, demo, _ = make()
+    demo.set_scenario("tray_post_sinter")
+    fx = service.camera._store.get("tray_post_sinter")
+    defect_id = next(i for i, q in fx.quality.items() if q.defect_score >= 0.5)
+    old = await service.run("detection")
+    for _ in range(12):
+        service.camera.read()  # evicts the stored detection frame
+    assert service.camera.get_frame(old.frame_id) is None
+    ev = await service.run("quality", target_object_id=defect_id)
+    assert ev.error is None and ev.judgement.verdict == "defect"
+    assert service.latest["detection"].frame_id != old.frame_id
+    assert ev.frame_id == service.latest["detection"].frame_id
