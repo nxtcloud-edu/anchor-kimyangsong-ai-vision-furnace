@@ -1,0 +1,21 @@
+# 배포 서버용 compose: 빌드 없이 전달받은 이미지(anchor-ai-vision:0.1.0)로 실행한다.
+services:
+  aivex:
+    image: anchor-ai-vision:0.1.0
+    platform: linux/amd64
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      DB_URL: sqlite:////app/data/furnace.db
+      DEMO_PANEL: "${DEMO_PANEL:-1}"
+      BASIC_AUTH_USER: "${BASIC_AUTH_USER:-}"
+      BASIC_AUTH_PASS: "${BASIC_AUTH_PASS:-}"
+      # 실제 모델 교체 (README §4)
+      # VISION: '{"detector": "http:http://model-server:9000"}'
+    volumes:
+      - aivex-data:/app/data
+      # - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
+
+volumes:
+  aivex-data:

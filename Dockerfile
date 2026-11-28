@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
-FROM node:20-slim AS web
+# The frontend build output is static files, so build it on the native platform (no emulation).
+FROM --platform=$BUILDPLATFORM node:20-slim AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
