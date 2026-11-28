@@ -2,7 +2,7 @@
 from pathlib import Path
 
 import yaml
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.vision.registry import VisionConfig
@@ -16,7 +16,7 @@ class AppConfig(BaseSettings):
 
     db_url: str = "sqlite://"
     samples_dir: Path = REPO_ROOT / "samples"
-    calib_path: Path = REPO_ROOT / "samples" / "stack_calib.json"
+    calib_path: Path | None = None  # defaults to samples_dir/stack_calib.json
     vision: VisionConfig = Field(default_factory=VisionConfig)
     demo_panel: bool = False
     basic_auth_user: str | None = None
@@ -24,15 +24,18 @@ class AppConfig(BaseSettings):
     static_dir: Path | None = None
     start_loops: bool = True
 
+    @model_validator(mode="after")
+    def _default_calib(self):
+        if self.calib_path is None:
+            # bypass __setattr__ so calib_path does not count as explicitly set
+            self.__dict__["calib_path"] = self.samples_dir / "stack_calib.json"
+        return self
+
 
 def load_config(path: Path | None = None) -> AppConfig:
-    """Env vars win over config.yaml values."""
+    """Precedence: environment > config.yaml > defaults."""
     path = path or BACKEND_ROOT / "config.yaml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
-    base = AppConfig(**(data or {}))
-    # init kwargs outrank env in pydantic-settings; re-apply env for the gated flags.
-    env = AppConfig()
-    for name in ("demo_panel", "basic_auth_user", "basic_auth_pass", "static_dir", "db_url"):
-        if name in env.model_fields_set:
-            setattr(base, name, getattr(env, name))
-    return base
+    data = (yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None) or {}
+    env = AppConfig()  # reads env; fields_set holds only what the env actually provided
+    data.update({name: getattr(env, name) for name in env.model_fields_set})
+    return AppConfig(**data)

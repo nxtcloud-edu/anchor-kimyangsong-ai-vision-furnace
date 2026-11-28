@@ -639,9 +639,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "additionalProperties": true,
-                "type": "object",
-                "title": "Patch"
+                "$ref": "#/components/schemas/SettingsPatch"
               }
             }
           },
@@ -2295,6 +2293,34 @@
         "type": "object",
         "title": "SafeMode"
       },
+      "SafeModePatch": {
+        "properties": {
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "wait_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait Min"
+          }
+        },
+        "type": "object",
+        "title": "SafeModePatch"
+      },
       "ScenarioBody": {
         "properties": {
           "name": {
@@ -2368,6 +2394,151 @@
           "v"
         ],
         "title": "SeatOffset"
+      },
+      "SettingsPatch": {
+        "properties": {
+          "idle_temp_c": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idle Temp C"
+          },
+          "night_hold_c": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Night Hold C"
+          },
+          "tray_limit_c": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tray Limit C"
+          },
+          "temp_offset_c": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Offset C"
+          },
+          "safe_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SafeModePatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ko",
+                  "en",
+                  "zh",
+                  "vi",
+                  "ru"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "volume": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volume"
+          },
+          "voice_guide": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Guide"
+          },
+          "voice_command": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Command"
+          },
+          "wifi_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wifi Enabled"
+          },
+          "device_alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Alias"
+          },
+          "install_location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Install Location"
+          }
+        },
+        "type": "object",
+        "title": "SettingsPatch",
+        "description": "Partial update. Ranges are enforced by DeviceSettings after merging (422)."
       },
       "SpeedBody": {
         "properties": {

@@ -77,6 +77,7 @@ async def networks(rt: Runtime = Depends(get_rt)) -> list[Network]:
 
 @router.post("/system/networks/rescan")
 async def rescan(rt: Runtime = Depends(get_rt)) -> list[Network]:
+    rt.touch()
     return [Network(**n) for n in rt.networks]
 
 
@@ -99,7 +100,8 @@ async def disconnect(rt: Runtime = Depends(get_rt)) -> list[Network]:
 
 
 @router.post("/system/update/check")
-async def update_check() -> UpdateCheck:
+async def update_check(rt: Runtime = Depends(get_rt)) -> UpdateCheck:
+    rt.touch()
     return UpdateCheck(latest=True, message="최신 상태입니다")
 
 

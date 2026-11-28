@@ -13,6 +13,8 @@ from app.runtime import Runtime
 
 __all__ = ["AppConfig", "create_app", "create_prod_app"]
 
+_app: FastAPI | None = None
+
 
 def create_app(config: AppConfig | None = None, now: Callable[[], float] = time.monotonic) -> FastAPI:
     config = config or AppConfig()
@@ -65,3 +67,13 @@ def _mount_spa(app: FastAPI, root: Path) -> None:
 def create_prod_app() -> FastAPI:
     """uvicorn app.main:create_prod_app --factory"""
     return create_app(load_config())
+
+
+def __getattr__(name: str):
+    """Lazy `app` for `uvicorn app.main:app`; importing the module builds nothing."""
+    global _app
+    if name == "app":
+        if _app is None:
+            _app = create_prod_app()
+        return _app
+    raise AttributeError(name)

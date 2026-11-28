@@ -74,6 +74,7 @@ class Runtime:
         )
         self.demo = DemoController(self.camera, self.vision, self._set_speed, self.sim.skip_stage)
         self._last_touch = now()
+        self._last_tick = now()
         self._safe_fired = False
         self.networks = default_networks()
 
@@ -109,11 +110,18 @@ class Runtime:
             self._safe_fired = True
 
     # -- background loops -------------------------------------------------
+    def tick_elapsed(self) -> None:
+        """Tick by the measured time since the previous tick (no drift)."""
+        t = self.now()
+        dt, self._last_tick = max(0.0, t - self._last_tick), t
+        self.tick(dt)
+
     async def _tick_loop(self) -> None:
+        self._last_tick = self.now()
         while True:
             await asyncio.sleep(1.0)
             try:
-                self.tick(1.0)
+                self.tick_elapsed()
             except Exception:
                 log.exception("tick failed")
 
