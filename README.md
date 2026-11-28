@@ -34,7 +34,8 @@ docker compose up -d --build     # http://localhost:8000
 docker compose down
 ```
 
-- SQLite DB는 `./data/furnace.db`에 저장된다(`./data:/app/data` 마운트, `DB_URL=sqlite:////app/data/furnace.db`).
+- SQLite DB는 이름 있는 볼륨 `aivex-data`(컨테이너의 `/app/data/furnace.db`, `DB_URL=sqlite:////app/data/furnace.db`)에 저장된다. `docker compose down`으로는 지워지지 않고, `docker compose down -v`를 하면 지워진다. 꺼내 보려면 `docker compose cp aivex:/app/data/furnace.db ./furnace.db`.
+- 컨테이너는 root가 아닌 사용자 `app`(uid 1000)으로 실행된다. 이미지 안의 `/app/data`는 이 사용자 소유이고, 새 이름 있는 볼륨은 그 소유권을 이어받는다. 호스트 폴더를 바인드 마운트하려면(`./data:/app/data`) 그 폴더를 uid 1000이 쓸 수 있게 해 둔다(`sudo chown 1000:1000 data`).
 - 이미지에는 프론트 빌드 결과(`/app/static`)와 `samples/`(`/app/samples`)가 들어 있다.
 
 ### 환경변수
@@ -47,6 +48,7 @@ docker compose down
 | `SAMPLES_DIR` | 샘플 폴더 |
 | `CALIB_PATH` | 적층 캘리브레이션 (기본 `SAMPLES_DIR/stack_calib.json`) |
 | `STATIC_DIR` | 프론트 빌드 결과. 지정하면 `/`에서 SPA를 서빙 |
+| `VISION` | 비전 모델 설정 JSON(config.yaml의 `vision` 블록 전체를 대체). §4 "Docker에서 교체하기" 참고 |
 
 `compose.yaml`은 `DEMO_PANEL`을 기본 1로 켠다(시연용이 아니면 `DEMO_PANEL=0`). 기본 인증은 `BASIC_AUTH_USER`와 `BASIC_AUTH_PASS`를 **둘 다** 설정해야만 켜진다.
 
@@ -170,6 +172,27 @@ vision:
 | `POST /estimate` | `image`, `frame_id` | `stack_height.schema.json`의 output (도가니 단 폴리곤, 위험선 등) |
 
 HTTP 오류, 타임아웃, 스키마 불일치는 모두 "모델 응답 오류"로 처리된다.
+
+카메라 화면의 모델 줄은 기본으로 `http:<주소> · remote`를 보여 준다. 내부 주소를 화면에 드러내지 않으려면 `options`에 `name`/`version`을 준다.
+
+```yaml
+  options:
+    detector: { name: aivex-yolo, version: "1.2", timeout: 3.0 }
+```
+
+### Docker에서 교체하기
+
+이미지에는 저장소의 `backend/config.yaml`(모두 `mock`)이 `/app/config.yaml`로 들어 있다. 다시 빌드하지 않고 바꾸는 방법은 두 가지다.
+
+1. **config.yaml 마운트** (권장): `compose.yaml`의 주석 `# - ./backend/config.yaml:/app/config.yaml:ro`를 풀고, 호스트의 `backend/config.yaml`에서 슬롯을 `http:` 주소로 바꾼 뒤 `docker compose up -d`. 모델 서버가 같은 compose에 있으면 서비스 이름(`http:http://model-server:9000`)으로, 호스트에서 돌면 `http:http://host.docker.internal:9000`(Linux는 `extra_hosts: ["host.docker.internal:host-gateway"]` 추가)으로 가리킨다.
+2. **`VISION` 환경변수**: `vision` 블록 전체를 JSON 한 줄로 준다. 환경변수가 config.yaml보다 우선하며, 이때 config.yaml의 `vision` 블록은 **통째로** 무시된다(슬롯별 병합 아님).
+
+   ```yaml
+   environment:
+     VISION: '{"detector": "http:http://model-server:9000", "quality": "http:http://model-server:9000", "stack_height": "mock", "options": {"detector": {"name": "aivex-yolo", "version": "1.2"}}}'
+   ```
+
+`python:` 방식(방법 A)은 모델 패키지와 그 의존성(ultralytics, torch 등)이 이미지 안에 있어야 하므로 **이미지를 다시 빌드**해야 한다. `backend/pyproject.toml`에 의존성을 추가(`uv add ...`)하고 패키지를 `Dockerfile`에 `COPY` 줄로 추가하거나(이미지에는 `backend/app`만 복사된다) PyPI 패키지로 의존성에 넣은 뒤 `docker compose build`. 가중치 파일은 볼륨으로 마운트하고(`- ./models:/models:ro`) `options`의 경로로 넘긴다.
 
 ### 계약 스위트로 검증하기
 

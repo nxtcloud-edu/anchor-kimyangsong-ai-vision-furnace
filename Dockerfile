@@ -16,11 +16,16 @@ COPY backend/app ./app
 COPY backend/config.yaml ./config.yaml
 COPY samples ./samples
 COPY --from=web /web/dist ./static
-RUN mkdir -p /app/data
+# Run as an unprivileged user; only the DB directory needs to be writable.
+RUN groupadd --gid 1000 app \
+ && useradd --uid 1000 --gid app --no-create-home --shell /usr/sbin/nologin app \
+ && mkdir -p /app/data \
+ && chown app:app /app/data
 ENV PATH="/app/.venv/bin:$PATH" \
     STATIC_DIR=/app/static \
     SAMPLES_DIR=/app/samples \
     DB_URL=sqlite:////app/data/furnace.db \
     PYTHONUNBUFFERED=1
+USER app
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
