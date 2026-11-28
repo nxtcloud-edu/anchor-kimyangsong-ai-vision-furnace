@@ -52,3 +52,8 @@ def test_ws_schema(client):
     paths = client.get("/openapi.json").json()["components"]["schemas"]
     for name in ("FurnaceState", "VisionEvent", "DeviceSettings", "Schedule", "FurnaceMsg", "AlarmMsg"):
         assert name in paths
+
+
+def test_empty_basic_auth_env_means_disabled():
+    c = TestClient(create_app(make_config(basic_auth_user="", basic_auth_pass="")))
+    assert c.get("/api/health").status_code == 200

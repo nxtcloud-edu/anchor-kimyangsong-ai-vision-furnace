@@ -1,0 +1,13 @@
+services:
+  aivex:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_URL: sqlite:////app/data/furnace.db
+      DEMO_PANEL: "${DEMO_PANEL:-1}"
+      BASIC_AUTH_USER: "${BASIC_AUTH_USER:-}"
+      BASIC_AUTH_PASS: "${BASIC_AUTH_PASS:-}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

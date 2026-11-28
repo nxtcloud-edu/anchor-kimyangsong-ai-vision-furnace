@@ -44,7 +44,7 @@ def create_app(config: AppConfig | None = None, now: Callable[[], float] = time.
 
     if config.static_dir:
         _mount_spa(app, Path(config.static_dir))
-    if config.basic_auth_user is not None and config.basic_auth_pass is not None:
+    if config.basic_auth_user and config.basic_auth_pass:  # empty strings (compose defaults) disable auth
         app.add_middleware(
             BasicAuthMiddleware, user=config.basic_auth_user, password=config.basic_auth_pass
         )
