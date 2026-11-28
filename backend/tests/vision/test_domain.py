@@ -95,3 +95,22 @@ def test_no_crucible_is_unknown():
 def test_danger_line_interpolates():
     c = CAL.model_copy(update={"danger_line": [(0, 100), (100, 200)]})
     assert c.danger_y_at(50) == 150 and c.danger_y_at(-10) == 100 and c.danger_y_at(500) == 200
+
+
+def test_missing_top_edge_in_view_is_unknown():
+    j = judge_stack(stack(top=None, u=0, v=0, tiers=2, in_view=True), CAL)
+    assert j.status == "unknown" and j.title == "도가니 상단을 찾지 못했습니다"
+    assert j.message == "카메라에 도가니가 보이도록 놓아 주세요"
+
+
+def test_defect_without_qualifying_defects_falls_back():
+    for defects in ([], [Defect(type="stain", score=.2, bbox=None)]):
+        v = judge_quality(QualityOutput(target_object_id=0, defect_score=.9, defects=defects))
+        assert v.verdict == "defect" and v.reasons == ["기타 결함"]
+
+
+def test_defect_reasons_deduplicated_in_order():
+    v = judge_quality(QualityOutput(target_object_id=0, defect_score=.9, defects=[
+        Defect(type="crack", score=.9, bbox=None), Defect(type="chip", score=.8, bbox=None),
+        Defect(type="crack", score=.7, bbox=None)]))
+    assert v.reasons == ["균열", "깨짐"]

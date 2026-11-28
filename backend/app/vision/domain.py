@@ -55,7 +55,9 @@ class QualityVerdict(BaseModel):
 
 def judge_quality(out: QualityOutput, *, threshold: float = 0.5, defect_min: float = 0.5) -> QualityVerdict:
     if out.defect_score >= threshold:
-        reasons = [DEFECT_LABELS[d.type] for d in out.defects if d.score >= defect_min]
+        reasons = list(dict.fromkeys(DEFECT_LABELS[d.type] for d in out.defects if d.score >= defect_min))
+        if not reasons:
+            reasons = [DEFECT_LABELS["other"]]
         return QualityVerdict(verdict="defect", defect_score=out.defect_score, reasons=reasons,
                               title="판정: 불량")
     return QualityVerdict(verdict="good", defect_score=out.defect_score,
@@ -86,6 +88,10 @@ def judge_stack(out: StackHeightOutput, calib: StackCalib) -> StackJudgement:
     top_tier = max(out.crucibles, key=lambda c: c.tier)
     x_top = sum(p[0] for p in top_tier.polygon) / len(top_tier.polygon)
     top_y = out.top_edge_y
+    if top_y is None and out.in_view:
+        # Cannot measure height; never fall through to a passing verdict.
+        return make("unknown", "도가니 상단을 찾지 못했습니다", "카메라에 도가니가 보이도록 놓아 주세요",
+                    tiers=tiers)
     over_px = over_mm = height_mm = None
     if top_y is not None:
         over_px = round(calib.danger_y_at(x_top) - top_y)
