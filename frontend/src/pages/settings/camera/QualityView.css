@@ -1,5 +1,5 @@
 .quality__step {
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   color: var(--accent);
   font-size: 15px;
   font-weight: 800;
@@ -9,7 +9,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  height: 158px;
+  height: 200px;
   border-radius: var(--radius);
   background: var(--input);
 }
@@ -37,21 +37,23 @@
   font-weight: 600;
 }
 .quality__card {
-  margin-top: 10px;
+  margin-top: 9px;
+  padding-top: 7px;
+  padding-bottom: 8px;
 }
 .quality__card .verdict__title {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 24px;
+  line-height: 30px;
 }
 .quality__num {
   font-weight: 800;
 }
 .quality__reasons {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   padding: 0;
   list-style: none;
   color: var(--text);
   font-size: 16px;
   font-weight: 500;
-  line-height: 22px;
+  line-height: 21px;
 }

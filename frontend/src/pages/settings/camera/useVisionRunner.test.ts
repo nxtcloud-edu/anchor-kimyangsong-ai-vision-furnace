@@ -3,6 +3,9 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { VisionEvent } from '../../../api/types'
 import { useVisionRunner } from './useVisionRunner'
 
+const toastMock = vi.hoisted(() => vi.fn())
+vi.mock('../../../components/Toast', () => ({ toast: toastMock }))
+
 const EVENT: VisionEvent = { mode: 'stack_height', frame_id: 'f1', result: null, judgement: null, error: null }
 
 type Pending = { resolve: (ev: VisionEvent) => void; body: unknown }
@@ -84,4 +87,29 @@ test('changing target while a request is open runs the new target after it', asy
   expect(result.current.event).toBeNull() // stale target result is dropped
   expect(calls()).toBe(2)
   expect(pending[1].body).toEqual({ mode: 'quality', target_object_id: 3 })
+})
+
+test('continuous HTTP failures toast once until a success and surface the error in the event', async () => {
+  toastMock.mockClear()
+  let fail = true
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () =>
+      fail
+        ? new Response(JSON.stringify({ detail: '서버 오류' }), { status: 500 })
+        : new Response(JSON.stringify(EVENT), { status: 200 }),
+    ),
+  )
+  const { result } = renderHook(() => useVisionRunner('stack_height', { continuous: true }))
+  await act(() => vi.advanceTimersByTimeAsync(3500))
+  expect(calls()).toBeGreaterThanOrEqual(3)
+  expect(toastMock).toHaveBeenCalledTimes(1)
+  expect(result.current.event?.error).toBe('서버 오류')
+
+  fail = false
+  await act(() => vi.advanceTimersByTimeAsync(1000))
+  expect(result.current.event).toEqual(EVENT)
+  fail = true
+  await act(() => vi.advanceTimersByTimeAsync(1000))
+  expect(toastMock).toHaveBeenCalledTimes(2) // a new failure streak toasts again
 })

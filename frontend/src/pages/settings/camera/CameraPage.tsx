@@ -8,7 +8,9 @@ import { toast } from '../../../components/Toast'
 import { Toggle } from '../../../components/Toggle'
 import { useLive } from '../../../store/live'
 import { LiftControls } from '../../home/LiftControls'
+import { CONTROL_RECTS, VIEW_H, VIEW_W } from './cameraLayout'
 import { CameraStatusCard } from './CameraStatusCard'
+import { screenRectToFrame } from './chipPlacement'
 import { DetectionOverlay } from './DetectionOverlay'
 import { DetectionPanel } from './DetectionPanel'
 import { FrameView } from './FrameView'
@@ -22,9 +24,6 @@ import { detectionOf, qualityOf, stackOf } from './visionEvent'
 import { frameUrl, stackCaption } from './visionFormat'
 import './CameraPage.css'
 
-// Camera area inner size on the fixed 1280×800 stage (see CameraPage.css).
-const VIEW_W = 810
-const VIEW_H = 488
 const DEFAULT_RESOLUTION = '1280 × 720'
 
 const MODEL_KEY: Record<Mode, keyof ModelsInfo> = { detection: 'detector', quality: 'quality', stack_height: 'stack_height' }
@@ -93,6 +92,8 @@ export function CameraPage() {
     }
   }
   const px = frame ? 1 / Math.min(VIEW_W / (roi?.[2] ?? frame.width), VIEW_H / (roi?.[3] ?? frame.height)) : 1
+  const shownView: ViewRect | null = frame ? (roi ?? [0, 0, frame.width, frame.height]) : null
+  const avoid = shownView ? CONTROL_RECTS.map((r) => screenRectToFrame(r, shownView, VIEW_W, VIEW_H)) : []
 
   const target = selectedId == null ? undefined : detView?.result.output.objects.find((o) => o.id === selectedId)
   const crop: QualityCrop | null =
@@ -112,6 +113,8 @@ export function CameraPage() {
   const error = (mode === 'quality' && selectedId == null ? det.event?.error : runner.event?.error) ?? null
 
   const selectMode = (m: Mode) => {
+    // Entering or leaving 양품·불량 drops the target, so re-entry never crops a stale box.
+    if (m !== mode) setSelectedId(undefined)
     setMode(m)
     setPanelOpen(true)
   }
@@ -166,6 +169,9 @@ export function CameraPage() {
               <DetectionOverlay
                 objects={detView.result.output.objects}
                 px={px}
+                frameW={detView.result.frame.width}
+                frameH={detView.result.frame.height}
+                avoid={avoid}
                 onSelect={mode === 'quality' ? setSelectedId : undefined}
                 selectedId={mode === 'quality' ? selectedId : undefined}
               />

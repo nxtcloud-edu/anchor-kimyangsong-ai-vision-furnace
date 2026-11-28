@@ -24,7 +24,7 @@ type Props = {
 
 // ② box size on the fixed 1280×800 stage (see QualityView.css).
 const ZOOM_W = 322
-const ZOOM_H = 150
+const ZOOM_H = 192
 
 /** ② ROI crop zoomed with CSS background-size/position (the server crops the same clamped box). */
 function CropZoom({ crop, tone }: { crop: QualityCrop; tone: string }) {
@@ -37,6 +37,7 @@ function CropZoom({ crop, tone }: { crop: QualityCrop; tone: string }) {
   return (
     <div
       className={`qzoom__img qzoom__img--${tone}`}
+      data-testid="crop-zoom"
       style={{
         width: bw * s,
         height: bh * s,

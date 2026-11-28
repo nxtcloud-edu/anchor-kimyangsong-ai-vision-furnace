@@ -34,6 +34,8 @@ export function useVisionRunner(mode: Mode, { continuous, targetId, enabled = tr
   const inFlight = useRef(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const alive = useRef(true)
+  /** True from the first HTTP failure until the next success: one toast per failure streak. */
+  const failing = useRef(false)
 
   useEffect(() => {
     opts.current = { mode, targetId, continuous, enabled, key }
@@ -53,13 +55,20 @@ export function useVisionRunner(mode: Mode, { continuous, targetId, enabled = tr
     try {
       const event = await api.post<VisionEvent>('/vision/run', body)
       sameTarget = o.key === opts.current.key
+      failing.current = false
       if (alive.current && sameTarget) {
         setLast({ key: o.key, event })
         if (!event.error) useLive.setState((s) => ({ vision: { ...s.vision, [event.mode]: event } }))
       }
     } catch (e) {
       sameTarget = o.key === opts.current.key
-      if (alive.current && sameTarget) toast(errorMessage(e), 'error')
+      if (alive.current && sameTarget) {
+        const message = errorMessage(e)
+        if (!failing.current) toast(message, 'error')
+        failing.current = true
+        // Keep the failure visible in the panel card while the toast stays quiet.
+        setLast({ key: o.key, event: { mode: o.mode, frame_id: '', result: null, judgement: null, error: message } })
+      }
     } finally {
       inFlight.current = false
       if (alive.current) setBusy(false)

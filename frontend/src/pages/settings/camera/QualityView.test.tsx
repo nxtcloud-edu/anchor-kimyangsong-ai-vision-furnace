@@ -47,3 +47,9 @@ test('error event shows 모델 응답 오류 card', () => {
   expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'alarm')
   expect(screen.getByText('모델 응답 오류')).toBeInTheDocument()
 })
+
+test('② crop zoom uses the panel height (large magnified crop)', () => {
+  render(<QualityView verdict={DEFECT} crop={CROP} />)
+  const img = screen.getByTestId('crop-zoom')
+  expect(parseFloat(img.style.height)).toBeGreaterThanOrEqual(185) // tall crown fills the box height
+})

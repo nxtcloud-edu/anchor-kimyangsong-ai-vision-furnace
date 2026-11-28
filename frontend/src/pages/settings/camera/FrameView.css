@@ -36,3 +36,10 @@
 .frame-view__svg .det-box--selectable rect {
   pointer-events: all;
 }
+.frame-view__preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
