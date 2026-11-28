@@ -1,0 +1,22 @@
+.mode-tabs {
+  display: flex;
+  gap: 10px;
+}
+.mode-tabs__btn {
+  width: 120px;
+  height: 60px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #141a23;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+.mode-tabs__btn[aria-pressed='true'] {
+  border-color: #1a9c96;
+  color: var(--accent);
+}
+.mode-tabs__btn:active {
+  filter: brightness(1.2);
+}

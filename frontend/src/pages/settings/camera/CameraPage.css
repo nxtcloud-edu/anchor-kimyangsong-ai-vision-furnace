@@ -1,0 +1,231 @@
+/* Geometry measured from docs/reference/screens/014.png (stage px). */
+.cam {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 16px;
+  padding: 21px 24px 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, var(--panel), var(--panel-end));
+}
+
+/* ── camera area ─────────────────────────────── */
+.cam__view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #455466;
+  border-radius: var(--radius-xl);
+  background-color: #06090d;
+  background-image:
+    linear-gradient(to right, #0e1318 1px, transparent 1px),
+    linear-gradient(to bottom, #0e1318 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 35px 35px;
+}
+.cam__crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cam__roi,
+.cam__ai {
+  position: absolute;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #141a23;
+}
+.cam__roi {
+  left: 16px;
+  width: 186px;
+  padding: 0 8px;
+}
+.cam__roi button {
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+}
+.cam__modes {
+  position: absolute;
+  left: 16px;
+  top: 90px;
+}
+.cam__ai {
+  right: 17px;
+  width: 181px;
+  gap: 14px;
+  padding: 0 14px 0 15px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.cam__ai .toggle {
+  width: 86px;
+  height: 48px;
+  border-radius: 24px;
+}
+.cam__ai .toggle::after {
+  top: 5px;
+  left: 6px;
+  width: 36px;
+  height: 36px;
+}
+.cam__ai .toggle[aria-checked='true']::after {
+  transform: translateX(37px);
+}
+
+/* LiftControls reused as a vertical column: 올리기 / 멈추기 / 내리기. */
+.cam__lift {
+  position: absolute;
+  right: 16px;
+  top: 122px;
+  width: 104px;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.cam__lift .lift-btn {
+  height: 84px;
+  gap: 7px;
+  padding-top: 2px;
+  border-color: var(--border);
+  background: #141a23;
+  font-size: 17px;
+}
+.cam__lift .lift-btn svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 4.6;
+}
+.cam__lift .lift-btn:nth-child(1) {
+  order: 3;
+}
+.cam__lift .lift-btn:nth-child(3) {
+  order: 1;
+}
+.cam__lift .lift-btn--stop {
+  order: 2;
+  border-color: #6b2c31;
+  background: #141a23;
+}
+.cam__lift .lift-btn__square {
+  width: 21px;
+  height: 21px;
+  border-radius: 4px;
+  background: var(--danger);
+}
+.cam__label {
+  position: absolute;
+  left: 18px;
+  bottom: 28px;
+  color: #c5ccd4;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 20px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.cam__badge {
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  min-width: 101px;
+  height: 43px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a3542;
+  border-radius: var(--radius);
+  background: #1e2934;
+  color: #9aa1ab;
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cam__badge--accent {
+  color: var(--accent);
+}
+
+/* ── right card ──────────────────────────────── */
+.cam__side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 366px;
+  padding: 20px 20px 21px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: #141b24;
+}
+.mode-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mode-panel__rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+.model-line {
+  flex: none;
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cam__repeat {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.cam__repeat .toggle {
+  width: 66px;
+  height: 36px;
+  border-radius: 18px;
+}
+.cam__repeat .toggle::after {
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+}
+.cam__repeat .toggle[aria-checked='true']::after {
+  transform: translateX(30px);
+}
+.cam__actions {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.cam__actions .btn {
+  min-height: 0;
+  height: 54px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 800;
+}

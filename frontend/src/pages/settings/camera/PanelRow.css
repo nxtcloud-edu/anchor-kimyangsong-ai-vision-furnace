@@ -1,0 +1,50 @@
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+  max-height: 46px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+  line-height: 1;
+}
+.prow__dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.prow__label {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.prow__value {
+  color: var(--text);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.prow[data-zero='true'] .prow__label {
+  color: var(--muted);
+}
+.prow[data-zero='true'] .prow__value {
+  color: var(--muted);
+}
+.prow--alarm .prow__value {
+  color: #f25a4a;
+}
+.prow--muted .prow__value {
+  color: var(--muted);
+}
+.flag--ok {
+  color: #3fd07a;
+}
+.flag--alarm {
+  color: #f25a4a;
+}
+.flag--warn {
+  color: var(--warn);
+}

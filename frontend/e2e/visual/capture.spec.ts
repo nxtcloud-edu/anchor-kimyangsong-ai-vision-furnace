@@ -69,6 +69,87 @@ test('018 start-confirm modal over home', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
+// ── 카메라 / AI 비전 (014 + demo video modes) ─────────────────────────────
+const scenario = (req: APIRequestContext, name: string) => req.post('/api/demo/scenario', { data: { name } })
+
+async function openCamera(page: Page, name: string) {
+  await scenario(page.request, name)
+  await open(page, '/settings/camera')
+  await expect(page.getByRole('heading', { name: '카메라', exact: true })).toBeVisible()
+  await expect(page.getByText(/^\d+°C$/)).toBeVisible()
+}
+
+async function frameLoaded(page: Page) {
+  await expect
+    .poll(() => page.locator('.frame-view__img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), {
+      timeout: 10_000,
+    })
+    .toBe(true)
+}
+
+async function aiOn(page: Page, mode: '객체 검출' | '양품·불량' | '적층 높이') {
+  await page.getByRole('button', { name: mode, exact: true }).click()
+  await page.getByRole('switch', { name: 'AI 표시' }).click()
+}
+
+const card = (page: Page) => page.locator('.cam__side').getByRole('status')
+
+test('014 camera shell (AI 표시 off)', async ({ page }) => {
+  await openCamera(page, 'tray_pre_sinter')
+  await expect(page.getByText('카메라 상태')).toBeVisible()
+  await expect(page.getByText('연결 대기')).toBeVisible()
+  await capture(page, '014')
+})
+
+test('camera detection: tray_pre_sinter (vs video 0:10)', async ({ page }) => {
+  await openCamera(page, 'tray_pre_sinter')
+  await aiOn(page, '객체 검출')
+  await expect(card(page)).toContainText('검출 완료', { timeout: 10_000 })
+  await frameLoaded(page)
+  await capture(page, 'camera-detection')
+})
+
+test('camera detection: hand_in_chamber (vs video 0:13–0:25)', async ({ page }) => {
+  await openCamera(page, 'hand_in_chamber')
+  await aiOn(page, '객체 검출')
+  await expect(card(page)).toContainText('경보 — 손 감지', { timeout: 10_000 })
+  await frameLoaded(page)
+  await capture(page, 'camera-hand')
+  await scenario(page.request, 'tray_pre_sinter')
+  await expect(page.getByRole('alert')).toHaveCount(0, { timeout: 5000 })
+})
+
+test('camera quality: tray_post_sinter defect (#3) and good (#6) (vs video 0:35–0:40)', async ({ page }) => {
+  await openCamera(page, 'tray_post_sinter')
+  await aiOn(page, '양품·불량')
+  await page.getByRole('button', { name: /^#3 / }).click({ timeout: 10_000 })
+  await expect(card(page)).toContainText('판정: 불량', { timeout: 10_000 })
+  await frameLoaded(page)
+  await capture(page, 'camera-quality-defect')
+  await page.getByRole('button', { name: /^#6 / }).click()
+  await expect(card(page)).toContainText('판정: 양품', { timeout: 10_000 })
+  await capture(page, 'camera-quality-good')
+})
+
+for (const [name, title] of [
+  ['stack_ok', '정상'],
+  ['stack_too_tall', '경보 — TOO TALL'],
+  ['stack_off_seat', '경보 — 위치 이탈'],
+] as const) {
+  test(`camera stack height: ${name} (vs video)`, async ({ page }) => {
+    await openCamera(page, name)
+    await aiOn(page, '적층 높이')
+    await expect(card(page)).toContainText(title, { timeout: 10_000 })
+    await frameLoaded(page)
+    await capture(page, `camera-${name.replace('_', '-')}`)
+  })
+}
+
+test('camera: back to the default scenario', async ({ page }) => {
+  await scenario(page.request, 'tray_pre_sinter')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
 test('020 home (running, 가열 (2) ~1277°C)', async ({ page }) => {
   const req = page.request
   expect((await req.post('/api/furnace/start', { data: { schedule_id: 1 } })).ok()).toBe(true)

@@ -1,0 +1,70 @@
+.cam-status {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.cam-status__title {
+  margin: 0;
+  padding-top: 3px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+}
+.cam-status__sub {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 18.5px;
+  font-weight: 450;
+  line-height: 20px;
+}
+.cam-status__rows {
+  margin: 6px 0 0;
+}
+.cam-status__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 1px solid var(--border);
+}
+.cam-status__row dt {
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 450;
+}
+.cam-status__row dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.cam-status__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: auto;
+}
+.cam-status__btn {
+  min-height: 0;
+  height: 63px;
+  padding: 0;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.cam-status__rec {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cam-status__rec--on {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(240, 82, 82, 0.25);
+}
+.cam-status__reconnect {
+  min-height: 0;
+  height: 73px;
+  margin-top: 11px;
+  font-size: 22px;
+  font-weight: 800;
+}

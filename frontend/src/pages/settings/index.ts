@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { CameraPage } from './camera/CameraPage'
 
 export type SettingsPage = {
   title: string
@@ -11,7 +12,7 @@ export type SettingsPage = {
 export const SETTINGS_PAGES: Record<string, SettingsPage> = {
   contenthub: { title: '콘텐츠허브', subtitle: '제품 콘텐츠(스케줄)를 검색하고 장비로 다운로드합니다.', component: null },
   system: { title: '시스템 환경설정', subtitle: '장비의 기본 환경과 스케줄 데이터를 관리합니다.', component: null },
-  camera: { title: '카메라', subtitle: '챔버 내부 영상과 카메라 연결 상태를 확인합니다.', component: null },
+  camera: { title: '카메라', subtitle: '챔버 내부 영상과 카메라 연결 상태를 확인합니다.', component: CameraPage },
   network: { title: '네트워크 설정', subtitle: 'Wi-Fi를 관리하고 주변 무선 네트워크에 연결합니다.', component: null },
   tempcal: { title: '온도보정', subtitle: '기준 온도와 측정 온도의 차이를 보정합니다.', component: null },
   safemode: { title: '세이프모드', subtitle: '작업이 없을 때 머플을 내려 안전하게 대기합니다.', component: null },

@@ -1,0 +1,57 @@
+.quality__step {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 18px;
+}
+.qzoom {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 158px;
+  border-radius: var(--radius);
+  background: var(--input);
+}
+.qzoom__img {
+  position: relative;
+  outline: 3px solid var(--q-color, var(--accent));
+  outline-offset: 0;
+  background-repeat: no-repeat;
+}
+.qzoom__img--ok {
+  --q-color: #2fbf6b;
+}
+.qzoom__img--alarm {
+  --q-color: #ef4444;
+}
+.qzoom__defect {
+  position: absolute;
+  border: 2px dashed #ef4444;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.qzoom__hint {
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 600;
+}
+.quality__card {
+  margin-top: 10px;
+}
+.quality__card .verdict__title {
+  font-size: 26px;
+  line-height: 32px;
+}
+.quality__num {
+  font-weight: 800;
+}
+.quality__reasons {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
