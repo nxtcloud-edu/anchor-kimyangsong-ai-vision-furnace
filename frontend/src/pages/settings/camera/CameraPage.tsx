@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../../../api/client'
 import { errorMessage } from '../../../api/errors'
 import type { Mode, ModelsInfo, StackCalib, VisionEvent } from '../../../api/types'
@@ -61,6 +61,29 @@ export function CameraPage() {
   })
   const stack = useVisionRunner('stack_height', { continuous: continuous.stack_height, enabled: aiOn && mode === 'stack_height' })
   const runner = { detection: det, quality, stack_height: stack }[mode]
+
+  // A demo scenario switch (the store already dropped old results): forget the target, run the shown mode again.
+  const scenarioSeq = useLive((s) => s.scenarioSeq)
+  const seenScenario = useRef(scenarioSeq)
+  const rerunDetection = det.rerun
+  const rerunStack = stack.rerun
+  useEffect(() => {
+    if (seenScenario.current === scenarioSeq) return
+    seenScenario.current = scenarioSeq
+    setSelectedId(undefined)
+    if (!aiOn) return
+    if (mode === 'stack_height') rerunStack()
+    else rerunDetection()
+  }, [scenarioSeq, aiOn, mode, rerunDetection, rerunStack])
+
+  // The hand watch flipped the alarm: refresh boxes and counts so the panel never contradicts the banner.
+  const handAlert = useLive((s) => s.handAlert)
+  const seenHand = useRef(handAlert)
+  useEffect(() => {
+    if (seenHand.current === handAlert) return
+    seenHand.current = handAlert
+    if (aiOn && (mode === 'detection' || mode === 'quality')) rerunDetection()
+  }, [handAlert, aiOn, mode, rerunDetection])
 
   const detView = detectionOf(vision.detection)
   const stackView = stackOf(vision.stack_height)

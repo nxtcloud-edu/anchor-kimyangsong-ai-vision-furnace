@@ -96,3 +96,53 @@ test('tapping a mode button turns AI 표시 on; the user can switch it off again
   fireEvent.click(ai)
   expect(ai).toHaveAttribute('aria-checked', 'false')
 })
+
+const detectionRuns = () => runs.filter((r) => (r as { mode: string }).mode === 'detection').length
+
+test('a demo scenario switch clears vision results and reruns the shown mode', async () => {
+  renderPage()
+  fireEvent.click(screen.getByRole('button', { name: '객체 검출' }))
+  expect(await screen.findByText('검출 완료')).toBeInTheDocument()
+  await act(async () => {})
+  expect(detectionRuns()).toBe(1)
+
+  act(() => useLive.getState().apply({ type: 'scenario', data: { name: 'hand_in_chamber' } }))
+  expect(useLive.getState().vision).toEqual({})
+  await vi.waitFor(() => expect(detectionRuns()).toBe(2))
+  expect(await screen.findByText('검출 완료')).toBeInTheDocument()
+})
+
+test('a hand alarm flip reruns detection while AI 표시 is on', async () => {
+  renderPage()
+  fireEvent.click(screen.getByRole('button', { name: '객체 검출' }))
+  expect(await screen.findByText('검출 완료')).toBeInTheDocument()
+  await act(async () => {})
+  expect(detectionRuns()).toBe(1)
+
+  act(() => useLive.getState().apply({ type: 'alarm', data: { hand: true } }))
+  await vi.waitFor(() => expect(detectionRuns()).toBe(2))
+  await act(async () => {})
+  act(() => useLive.getState().apply({ type: 'alarm', data: { hand: false } }))
+  await vi.waitFor(() => expect(detectionRuns()).toBe(3))
+})
+
+test('a hand alarm while AI 표시 is off runs nothing', async () => {
+  renderPage()
+  await act(async () => {})
+  act(() => useLive.getState().apply({ type: 'alarm', data: { hand: true } }))
+  await act(async () => {})
+  expect(runs).toEqual([])
+})
+
+test('a scenario switch in 양품·불량 drops the selected target and re-detects', async () => {
+  renderPage()
+  fireEvent.click(screen.getByRole('button', { name: '양품·불량' }))
+  fireEvent.click(await screen.findByRole('button', { name: /^#3 / }))
+  expect(await screen.findByText('판정: 불량')).toBeInTheDocument()
+  const before = detectionRuns()
+
+  act(() => useLive.getState().apply({ type: 'scenario', data: { name: 'tray_pre_sinter' } }))
+  await vi.waitFor(() => expect(detectionRuns()).toBe(before + 1))
+  expect(screen.queryByText('판정: 불량')).toBeNull()
+  expect(await screen.findByText('판정할 보철물을 누르세요')).toBeInTheDocument()
+})

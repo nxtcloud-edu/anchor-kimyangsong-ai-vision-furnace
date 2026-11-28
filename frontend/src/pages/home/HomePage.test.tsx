@@ -119,3 +119,25 @@ test('전체 단계 opens the protocol table', async () => {
   fireEvent.click(screen.getByRole('button', { name: '확인' }))
   expect(screen.queryByRole('dialog')).toBeNull()
 })
+
+test.each(['night', 'cleaning', 'vacuum_test'] as const)('정지 is enabled during %s and stops it', async (status) => {
+  useLive.setState({ furnace: { ...IDLE, status } })
+  const post = vi.spyOn(api, 'post').mockResolvedValue(IDLE)
+  renderHome()
+  await screen.findByText('지르코니아 표준 1530')
+  const stop = screen.getByRole('button', { name: '정지' })
+  expect(stop).toBeEnabled()
+  fireEvent.click(stop)
+  await vi.waitFor(() => expect(useLive.getState().furnace?.status).toBe('idle'))
+  expect(post).toHaveBeenCalledWith('/furnace/stop')
+})
+
+test('스케줄 시작 during night mode shows the Korean refusal', async () => {
+  useLive.setState({ furnace: { ...IDLE, status: 'night' } })
+  vi.spyOn(api, 'post').mockRejectedValue(new ApiError(409, '나이트모드 실행 중입니다 — 정지 후 시작하세요'))
+  renderHome()
+  await screen.findByText('지르코니아 표준 1530')
+  fireEvent.click(screen.getByRole('button', { name: '스케줄 시작' }))
+  fireEvent.click(screen.getByRole('button', { name: '확인 (5)' }))
+  expect(await screen.findByText('나이트모드 실행 중입니다 — 정지 후 시작하세요')).toBeInTheDocument()
+})

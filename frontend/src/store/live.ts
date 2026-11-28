@@ -8,6 +8,8 @@ export interface LiveState {
   handAlert: boolean
   vision: Partial<Record<Mode, VisionEvent>>
   speed: number
+  /** Bumped on every demo scenario switch so views can rerun their vision mode. */
+  scenarioSeq: number
   connection: Connection
   apply: (msg: WsMessage) => void
   setConnection: (c: Connection) => void
@@ -19,6 +21,7 @@ export const useLive = create<LiveState>()((set) => ({
   handAlert: false,
   vision: {},
   speed: 1,
+  scenarioSeq: 0,
   connection: 'connecting',
   setConnection: (connection) => set({ connection }),
   apply: (msg) => {
@@ -34,6 +37,10 @@ export const useLive = create<LiveState>()((set) => ({
         break
       case 'alarm':
         set({ handAlert: msg.data.hand })
+        break
+      case 'scenario':
+        // Results of the previous scene no longer describe the camera.
+        set((s) => ({ vision: {}, scenarioSeq: s.scenarioSeq + 1 }))
         break
     }
   },

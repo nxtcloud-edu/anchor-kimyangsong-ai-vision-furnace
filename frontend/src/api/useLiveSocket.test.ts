@@ -107,3 +107,13 @@ test('unmount stops reconnecting', () => {
   act(() => vi.advanceTimersByTime(20000))
   expect(MockWebSocket.instances).toHaveLength(1)
 })
+
+test('scenario message clears vision results and bumps the scenario counter', () => {
+  renderHook(() => useLiveSocket('/ws'))
+  latest().open()
+  useLive.setState({ vision: { detection: { mode: 'detection', frame_id: 'f', result: null, judgement: null, error: null } } })
+  const seq = useLive.getState().scenarioSeq
+  latest().send({ type: 'scenario', data: { name: 'hand_in_chamber' } })
+  expect(useLive.getState().vision).toEqual({})
+  expect(useLive.getState().scenarioSeq).toBe(seq + 1)
+})

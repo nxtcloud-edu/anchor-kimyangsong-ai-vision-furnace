@@ -4,7 +4,7 @@ import { furnaceApi } from '../../api/furnace'
 import { useCurrentSchedule } from '../../api/useCurrentSchedule'
 import { PlayIcon } from '../../components/icons'
 import { toast } from '../../components/Toast'
-import { isRunActive, statusBadge } from '../../domain/furnaceStatus'
+import { isRunActive, isStoppable, statusBadge } from '../../domain/furnaceStatus'
 import { formatHMS, profilePoints } from '../../domain/profile'
 import { useLive } from '../../store/live'
 import { FurnaceIllustration } from './FurnaceIllustration'
@@ -66,7 +66,7 @@ export function HomePage() {
           <FurnaceIllustration badge={badge} tempC={tempC} />
         </div>
         <LiftControls className="home-lift" />
-        <button type="button" className="home-action home-action--stop" disabled={!active} onClick={stop}>
+        <button type="button" className="home-action home-action--stop" disabled={!isStoppable(furnace)} onClick={stop}>
           <span className="home-action__stop-mark" aria-hidden="true" />
           정지
         </button>

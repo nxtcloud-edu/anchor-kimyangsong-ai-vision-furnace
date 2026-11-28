@@ -8,6 +8,12 @@ export function isRunActive(furnace: FurnaceState | null | undefined): boolean {
   return !!furnace && furnace.schedule_id != null && (furnace.status === 'running' || furnace.status === 'paused')
 }
 
+/** True while the furnace runs anything 정지 can end: a schedule run or 가마청소 / 나이트모드 / 진공 테스트. */
+export function isStoppable(furnace: FurnaceState | null | undefined): boolean {
+  if (!furnace) return false
+  return isRunActive(furnace) || furnace.status === 'cleaning' || furnace.status === 'night' || furnace.status === 'vacuum_test'
+}
+
 /** Badge on the furnace illustration: 시작 대기 / 가열 중 / 냉각 중 / 일시정지 / 완료. */
 export function statusBadge(furnace: FurnaceState | null | undefined, stage?: Stage): StatusBadge {
   switch (furnace?.status) {

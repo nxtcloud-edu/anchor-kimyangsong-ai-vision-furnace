@@ -34,6 +34,8 @@ export function useVisionRunner(mode: Mode, { continuous, targetId, enabled = tr
   const inFlight = useRef(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const alive = useRef(true)
+  /** A run was requested while one was in flight: drop that (now stale) result and run again. */
+  const again = useRef(false)
   /** True from the first HTTP failure until the next success: one toast per failure streak. */
   const failing = useRef(false)
 
@@ -46,22 +48,25 @@ export function useVisionRunner(mode: Mode, { continuous, targetId, enabled = tr
     timer.current = undefined
     const o = opts.current
     if (!alive.current || !o.enabled || (o.mode === 'quality' && o.targetId == null)) return
-    // One request at a time; a target change mid-flight is picked up when it finishes.
-    if (inFlight.current) return
+    // One request at a time; a request (or target change) mid-flight is picked up when it finishes.
+    if (inFlight.current) {
+      again.current = true
+      return
+    }
     inFlight.current = true
     setBusy(true)
     const body = o.mode === 'quality' ? { mode: o.mode, target_object_id: o.targetId } : { mode: o.mode }
     let sameTarget = false
     try {
       const event = await api.post<VisionEvent>('/vision/run', body)
-      sameTarget = o.key === opts.current.key
+      sameTarget = !again.current && o.key === opts.current.key
       failing.current = false
       if (alive.current && sameTarget) {
         setLast({ key: o.key, event })
         if (!event.error) useLive.setState((s) => ({ vision: { ...s.vision, [event.mode]: event } }))
       }
     } catch (e) {
-      sameTarget = o.key === opts.current.key
+      sameTarget = !again.current && o.key === opts.current.key
       if (alive.current && sameTarget) {
         const message = errorMessage(e)
         if (!failing.current) toast(message, 'error')
@@ -71,6 +76,7 @@ export function useVisionRunner(mode: Mode, { continuous, targetId, enabled = tr
       }
     } finally {
       inFlight.current = false
+      again.current = false
       if (alive.current) setBusy(false)
     }
     if (!alive.current) return
