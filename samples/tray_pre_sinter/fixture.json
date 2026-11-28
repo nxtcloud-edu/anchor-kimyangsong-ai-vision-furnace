@@ -1,0 +1,153 @@
+{
+  "scenario": "tray_pre_sinter",
+  "source": "source.png",
+  "detection": {
+    "objects": [
+      {
+        "id": 1,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          163,
+          289,
+          282,
+          448
+        ],
+        "score": 0.59
+      },
+      {
+        "id": 2,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          233,
+          387,
+          415,
+          572
+        ],
+        "score": 0.94
+      },
+      {
+        "id": 3,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          311,
+          196,
+          450,
+          331
+        ],
+        "score": 0.91
+      },
+      {
+        "id": 4,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          471,
+          104,
+          619,
+          235
+        ],
+        "score": 0.63
+      },
+      {
+        "id": 5,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          571,
+          175,
+          700,
+          313
+        ],
+        "score": 0.59
+      },
+      {
+        "id": 6,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          689,
+          93,
+          824,
+          223
+        ],
+        "score": 0.86
+      },
+      {
+        "id": 7,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          753,
+          183,
+          885,
+          316
+        ],
+        "score": 0.67
+      },
+      {
+        "id": 8,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          927,
+          189,
+          1086,
+          331
+        ],
+        "score": 0.88
+      },
+      {
+        "id": 9,
+        "kind": "single",
+        "sinter": "pre",
+        "bbox": [
+          959,
+          426,
+          1156,
+          624
+        ],
+        "score": 0.84
+      },
+      {
+        "id": 10,
+        "kind": "bridge",
+        "sinter": "pre",
+        "bbox": [
+          740,
+          304,
+          1030,
+          481
+        ],
+        "score": 0.87
+      },
+      {
+        "id": 11,
+        "kind": "bridge",
+        "sinter": "pre",
+        "bbox": [
+          498,
+          314,
+          815,
+          562
+        ],
+        "score": 0.81
+      },
+      {
+        "id": 12,
+        "kind": "bridge",
+        "sinter": "pre",
+        "bbox": [
+          535,
+          590,
+          775,
+          720
+        ],
+        "score": 0.72
+      }
+    ]
+  },
+  "quality": {}
+}

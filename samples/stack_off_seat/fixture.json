@@ -1,0 +1,54 @@
+{
+  "scenario": "stack_off_seat",
+  "source": "source.png",
+  "detection": null,
+  "quality": {},
+  "stack_height": {
+    "crucibles": [
+      {
+        "tier": 1,
+        "polygon": [
+          [
+            483.0,
+            228.0
+          ],
+          [
+            697.0,
+            159.0
+          ],
+          [
+            897.0,
+            259.0
+          ],
+          [
+            847.0,
+            440.0
+          ],
+          [
+            756.0,
+            485.0
+          ],
+          [
+            633.0,
+            492.0
+          ],
+          [
+            524.0,
+            450.0
+          ],
+          [
+            479.0,
+            382.0
+          ]
+        ],
+        "score": 0.92
+      }
+    ],
+    "top_edge_y": 159.0,
+    "seat_offset_px": {
+      "u": 8.7,
+      "v": 15.1
+    },
+    "in_view": true
+  }
+}
