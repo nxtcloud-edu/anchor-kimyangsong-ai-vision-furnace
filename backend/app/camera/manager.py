@@ -36,6 +36,10 @@ class CameraManager:
             self.remember(frame)
         return frame
 
+    def reconnect(self) -> None:
+        """Drop cached sources so the next read reopens them."""
+        self._sources.clear()
+
     def remember(self, frame: Frame) -> None:
         self._frames[frame.id] = frame
         self._frames.move_to_end(frame.id)

@@ -26,6 +26,2834 @@
           }
         }
       }
+    },
+    "/api/furnace/state": {
+      "get": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Get State",
+        "operationId": "get_state_api_furnace_state_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/start": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Start",
+        "operationId": "start_api_furnace_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/pause": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Pause",
+        "operationId": "pause_api_furnace_pause_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/resume": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Resume",
+        "operationId": "resume_api_furnace_resume_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/stop": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Stop",
+        "operationId": "stop_api_furnace_stop_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/lift": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Lift",
+        "operationId": "lift_api_furnace_lift_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiftBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/cleaning/start": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Cleaning",
+        "operationId": "cleaning_api_furnace_cleaning_start_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/night/start": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Night",
+        "operationId": "night_api_furnace_night_start_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/furnace/vacuum/start": {
+      "post": {
+        "tags": [
+          "furnace"
+        ],
+        "summary": "Vacuum",
+        "operationId": "vacuum_api_furnace_vacuum_start_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FurnaceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedules": {
+      "get": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "List Schedules",
+        "operationId": "list_schedules_api_schedules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Schedule"
+                  },
+                  "type": "array",
+                  "title": "Response List Schedules Api Schedules Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Create Schedule",
+        "operationId": "create_schedule_api_schedules_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schedule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedules/{id}": {
+      "get": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Get Schedule",
+        "operationId": "get_schedule_api_schedules__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Update Schedule",
+        "operationId": "update_schedule_api_schedules__id__put",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schedule"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Delete Schedule",
+        "operationId": "delete_schedule_api_schedules__id__delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Delete Schedule Api Schedules  Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedules/{id}/favorite": {
+      "post": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Favorite",
+        "operationId": "favorite_api_schedules__id__favorite_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoriteBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contenthub": {
+      "get": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Contenthub",
+        "operationId": "contenthub_api_contenthub_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "brand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentHubList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contenthub/{id}/download": {
+      "post": {
+        "tags": [
+          "schedules"
+        ],
+        "summary": "Download",
+        "operationId": "download_api_contenthub__id__download_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Get Settings",
+        "operationId": "get_settings_api_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceSettings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Patch Settings",
+        "operationId": "patch_settings_api_settings_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Patch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceSettings"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "범위를 벗어난 값"
+          }
+        }
+      }
+    },
+    "/api/vision/run": {
+      "post": {
+        "tags": [
+          "vision"
+        ],
+        "summary": "Run",
+        "operationId": "run_api_vision_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisionEvent"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vision/latest": {
+      "get": {
+        "tags": [
+          "vision"
+        ],
+        "summary": "Latest",
+        "operationId": "latest_api_vision_latest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/VisionEvent"
+                  },
+                  "type": "object",
+                  "title": "Response Latest Api Vision Latest Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vision/frames/{frame_id}.jpg": {
+      "get": {
+        "tags": [
+          "vision"
+        ],
+        "summary": "Frame",
+        "operationId": "frame_api_vision_frames__frame_id__jpg_get",
+        "parameters": [
+          {
+            "name": "frame_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Frame Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/jpeg": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vision/calib": {
+      "get": {
+        "tags": [
+          "vision"
+        ],
+        "summary": "Calib",
+        "operationId": "calib_api_vision_calib_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StackCalib"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vision/models": {
+      "get": {
+        "tags": [
+          "vision"
+        ],
+        "summary": "Models",
+        "operationId": "models_api_vision_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/device": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Device",
+        "operationId": "device_api_system_device_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/networks": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Networks",
+        "operationId": "networks_api_system_networks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Network"
+                  },
+                  "type": "array",
+                  "title": "Response Networks Api System Networks Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/networks/rescan": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Rescan",
+        "operationId": "rescan_api_system_networks_rescan_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Network"
+                  },
+                  "type": "array",
+                  "title": "Response Rescan Api System Networks Rescan Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/networks/connect": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Connect",
+        "operationId": "connect_api_system_networks_connect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Network"
+                  },
+                  "type": "array",
+                  "title": "Response Connect Api System Networks Connect Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/networks/disconnect": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Disconnect",
+        "operationId": "disconnect_api_system_networks_disconnect_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Network"
+                  },
+                  "type": "array",
+                  "title": "Response Disconnect Api System Networks Disconnect Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/update/check": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Update Check",
+        "operationId": "update_check_api_system_update_check_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateCheck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/reset": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Reset",
+        "operationId": "reset_api_system_reset_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Reset Api System Reset Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/register": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_system_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Register Api System Register Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/usb-import": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Usb Import",
+        "operationId": "usb_import_api_system_usb_import_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/camera/reconnect": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Camera Reconnect",
+        "operationId": "camera_reconnect_api_camera_reconnect_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Camera Reconnect Api Camera Reconnect Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/scenarios": {
+      "get": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Scenarios",
+        "operationId": "scenarios_api_demo_scenarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Scenarios Api Demo Scenarios Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/scenario": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Scenario",
+        "operationId": "scenario_api_demo_scenario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Scenario Api Demo Scenario Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/speed": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Speed",
+        "operationId": "speed_api_demo_speed_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeedBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object",
+                  "title": "Response Speed Api Demo Speed Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/skip-stage": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Skip Stage",
+        "operationId": "skip_stage_api_demo_skip_stage_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Skip Stage Api Demo Skip Stage Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ws-schema": {
+      "get": {
+        "tags": [
+          "ws"
+        ],
+        "summary": "Ws Schema",
+        "description": "Exposes the WebSocket message union for client type generation.",
+        "operationId": "ws_schema_api_ws_schema_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/FurnaceMsg"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VisionMsg"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AlarmMsg"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HelloMsg"
+                    }
+                  ],
+                  "title": "Response Ws Schema Api Ws Schema Get",
+                  "discriminator": {
+                    "propertyName": "type",
+                    "mapping": {
+                      "furnace": "#/components/schemas/FurnaceMsg",
+                      "vision": "#/components/schemas/VisionMsg",
+                      "alarm": "#/components/schemas/AlarmMsg",
+                      "hello": "#/components/schemas/HelloMsg"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlarmMsg": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "alarm",
+            "title": "Type",
+            "default": "alarm"
+          },
+          "data": {
+            "$ref": "#/components/schemas/HandData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "AlarmMsg"
+      },
+      "ConnectBody": {
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "title": "Ssid"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ssid"
+        ],
+        "title": "ConnectBody"
+      },
+      "ContentHubList": {
+        "properties": {
+          "brands": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Brands"
+          },
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/ContentPreset"
+            },
+            "type": "array",
+            "title": "Presets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "brands",
+          "presets"
+        ],
+        "title": "ContentHubList"
+      },
+      "ContentPreset": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/Stage"
+            },
+            "type": "array",
+            "title": "Stages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "product",
+          "label",
+          "stages"
+        ],
+        "title": "ContentPreset"
+      },
+      "Crucible": {
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "title": "Tier"
+          },
+          "polygon": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 3,
+            "title": "Polygon"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "polygon",
+          "score"
+        ],
+        "title": "Crucible"
+      },
+      "Defect": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "crack",
+              "stain",
+              "chip",
+              "other"
+            ],
+            "title": "Type"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 4,
+                "minItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "score",
+          "bbox"
+        ],
+        "title": "Defect"
+      },
+      "DetectedObject": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "single",
+              "bridge",
+              "hand"
+            ],
+            "title": "Kind"
+          },
+          "sinter": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pre",
+                  "post"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sinter"
+          },
+          "bbox": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "sinter",
+          "bbox",
+          "score"
+        ],
+        "title": "DetectedObject"
+      },
+      "DetectionOutput": {
+        "properties": {
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedObject"
+            },
+            "type": "array",
+            "title": "Objects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "objects"
+        ],
+        "title": "DetectionOutput"
+      },
+      "DetectionResult": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "frame": {
+            "$ref": "#/components/schemas/FrameMeta"
+          },
+          "inference_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Ms"
+          },
+          "task": {
+            "type": "string",
+            "const": "detection",
+            "title": "Task"
+          },
+          "output": {
+            "$ref": "#/components/schemas/DetectionOutput"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "frame",
+          "inference_ms",
+          "task",
+          "output"
+        ],
+        "title": "DetectionResult"
+      },
+      "DetectionSummary": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "hand_alert",
+              "empty"
+            ],
+            "title": "Status"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "hand_alert": {
+            "type": "boolean",
+            "title": "Hand Alert"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "counts",
+          "hand_alert",
+          "title",
+          "message"
+        ],
+        "title": "DetectionSummary"
+      },
+      "DeviceInfo": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "serial": {
+            "type": "string",
+            "title": "Serial"
+          },
+          "system_version": {
+            "type": "string",
+            "title": "System Version"
+          },
+          "cpu": {
+            "type": "string",
+            "title": "Cpu"
+          },
+          "memory": {
+            "type": "string",
+            "title": "Memory"
+          },
+          "ip": {
+            "type": "string",
+            "title": "Ip"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "serial",
+          "system_version",
+          "cpu",
+          "memory",
+          "ip",
+          "versions"
+        ],
+        "title": "DeviceInfo"
+      },
+      "DeviceSettings": {
+        "properties": {
+          "idle_temp_c": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 300.0,
+            "title": "Idle Temp C",
+            "default": 300
+          },
+          "night_hold_c": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 100.0,
+            "title": "Night Hold C",
+            "default": 100
+          },
+          "tray_limit_c": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 250.0,
+            "title": "Tray Limit C",
+            "default": 400
+          },
+          "temp_offset_c": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": -100.0,
+            "title": "Temp Offset C",
+            "default": 0
+          },
+          "safe_mode": {
+            "$ref": "#/components/schemas/SafeMode"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "zh",
+              "vi",
+              "ru"
+            ],
+            "title": "Language",
+            "default": "ko"
+          },
+          "volume": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Volume",
+            "default": 66
+          },
+          "voice_guide": {
+            "type": "boolean",
+            "title": "Voice Guide",
+            "default": true
+          },
+          "voice_command": {
+            "type": "boolean",
+            "title": "Voice Command",
+            "default": false
+          },
+          "wifi_enabled": {
+            "type": "boolean",
+            "title": "Wifi Enabled",
+            "default": true
+          },
+          "device_alias": {
+            "type": "string",
+            "title": "Device Alias",
+            "default": ""
+          },
+          "install_location": {
+            "type": "string",
+            "title": "Install Location",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "DeviceSettings"
+      },
+      "FavoriteBody": {
+        "properties": {
+          "favorite": {
+            "type": "boolean",
+            "title": "Favorite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "favorite"
+        ],
+        "title": "FavoriteBody"
+      },
+      "FrameMeta": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "width",
+          "height",
+          "captured_at"
+        ],
+        "title": "FrameMeta"
+      },
+      "FurnaceMsg": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "furnace",
+            "title": "Type",
+            "default": "furnace"
+          },
+          "data": {
+            "$ref": "#/components/schemas/FurnaceState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "FurnaceMsg"
+      },
+      "FurnaceState": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "paused",
+              "stopped",
+              "done",
+              "cleaning",
+              "night",
+              "vacuum_test"
+            ],
+            "title": "Status",
+            "default": "idle"
+          },
+          "schedule_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule Id"
+          },
+          "schedule_name": {
+            "type": "string",
+            "title": "Schedule Name",
+            "default": ""
+          },
+          "stage_index": {
+            "type": "integer",
+            "title": "Stage Index",
+            "default": -1
+          },
+          "stage_name": {
+            "type": "string",
+            "title": "Stage Name",
+            "default": ""
+          },
+          "next_stage_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Stage Name"
+          },
+          "stage_target_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage Target C"
+          },
+          "stage_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage Rate"
+          },
+          "stage_hold_s": {
+            "type": "number",
+            "title": "Stage Hold S",
+            "default": 0
+          },
+          "temp_c": {
+            "type": "number",
+            "title": "Temp C",
+            "default": 25.0
+          },
+          "setpoint_c": {
+            "type": "number",
+            "title": "Setpoint C",
+            "default": 25.0
+          },
+          "elapsed_s": {
+            "type": "number",
+            "title": "Elapsed S",
+            "default": 0
+          },
+          "total_s": {
+            "type": "number",
+            "title": "Total S",
+            "default": 0
+          },
+          "remaining_s": {
+            "type": "number",
+            "title": "Remaining S",
+            "default": 0
+          },
+          "progress": {
+            "type": "number",
+            "title": "Progress",
+            "default": 0
+          },
+          "lift": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "moving_up",
+              "moving_down"
+            ],
+            "title": "Lift",
+            "default": "up"
+          },
+          "vacuum_pct": {
+            "type": "number",
+            "title": "Vacuum Pct",
+            "default": 0
+          },
+          "history": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "History",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "FurnaceState"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HandData": {
+        "properties": {
+          "hand": {
+            "type": "boolean",
+            "title": "Hand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hand"
+        ],
+        "title": "HandData"
+      },
+      "HelloData": {
+        "properties": {
+          "hand": {
+            "type": "boolean",
+            "title": "Hand"
+          },
+          "speed": {
+            "type": "number",
+            "title": "Speed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hand",
+          "speed"
+        ],
+        "title": "HelloData"
+      },
+      "HelloMsg": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "hello",
+            "title": "Type",
+            "default": "hello"
+          },
+          "data": {
+            "$ref": "#/components/schemas/HelloData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "HelloMsg"
+      },
+      "LiftBody": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "stop"
+            ],
+            "title": "Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "LiftBody"
+      },
+      "ModelInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "title": "ModelInfo"
+      },
+      "ModelsInfo": {
+        "properties": {
+          "detector": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "stack_height": {
+            "$ref": "#/components/schemas/ModelInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detector",
+          "quality",
+          "stack_height"
+        ],
+        "title": "ModelsInfo"
+      },
+      "Network": {
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "title": "Ssid"
+          },
+          "signal": {
+            "type": "integer",
+            "title": "Signal"
+          },
+          "band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Band"
+          },
+          "secured": {
+            "type": "boolean",
+            "title": "Secured"
+          },
+          "connected": {
+            "type": "boolean",
+            "title": "Connected",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "ssid",
+          "signal",
+          "secured"
+        ],
+        "title": "Network"
+      },
+      "QualityOutput": {
+        "properties": {
+          "target_object_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Object Id"
+          },
+          "defect_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Defect Score"
+          },
+          "defects": {
+            "items": {
+              "$ref": "#/components/schemas/Defect"
+            },
+            "type": "array",
+            "title": "Defects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target_object_id",
+          "defect_score",
+          "defects"
+        ],
+        "title": "QualityOutput"
+      },
+      "QualityResult": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "frame": {
+            "$ref": "#/components/schemas/FrameMeta"
+          },
+          "inference_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Ms"
+          },
+          "task": {
+            "type": "string",
+            "const": "quality",
+            "title": "Task"
+          },
+          "output": {
+            "$ref": "#/components/schemas/QualityOutput"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "frame",
+          "inference_ms",
+          "task",
+          "output"
+        ],
+        "title": "QualityResult"
+      },
+      "QualityVerdict": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "good",
+              "defect"
+            ],
+            "title": "Verdict"
+          },
+          "defect_score": {
+            "type": "number",
+            "title": "Defect Score"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "defect_score",
+          "reasons",
+          "title"
+        ],
+        "title": "QualityVerdict"
+      },
+      "RegisterBody": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          },
+          "alias": {
+            "type": "string",
+            "title": "Alias"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "alias",
+          "location"
+        ],
+        "title": "RegisterBody"
+      },
+      "RunBody": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "detection",
+              "quality",
+              "stack_height"
+            ],
+            "title": "Mode"
+          },
+          "target_object_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Object Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "RunBody"
+      },
+      "SafeMode": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": false
+          },
+          "wait_min": {
+            "type": "integer",
+            "maximum": 720.0,
+            "minimum": 5.0,
+            "title": "Wait Min",
+            "default": 30
+          }
+        },
+        "type": "object",
+        "title": "SafeMode"
+      },
+      "ScenarioBody": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ScenarioBody"
+      },
+      "Schedule": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "folder": {
+            "type": "string",
+            "title": "Folder",
+            "default": ""
+          },
+          "favorite": {
+            "type": "boolean",
+            "title": "Favorite",
+            "default": false
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/Stage"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Stages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "stages"
+        ],
+        "title": "Schedule"
+      },
+      "SeatOffset": {
+        "properties": {
+          "u": {
+            "type": "number",
+            "title": "U"
+          },
+          "v": {
+            "type": "number",
+            "title": "V"
+          }
+        },
+        "type": "object",
+        "required": [
+          "u",
+          "v"
+        ],
+        "title": "SeatOffset"
+      },
+      "SpeedBody": {
+        "properties": {
+          "factor": {
+            "type": "number",
+            "title": "Factor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "factor"
+        ],
+        "title": "SpeedBody"
+      },
+      "StackCalib": {
+        "properties": {
+          "calib_version": {
+            "type": "string",
+            "title": "Calib Version"
+          },
+          "danger_line": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Danger Line"
+          },
+          "px_per_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Px Per Mm"
+          },
+          "seat_center": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Seat Center"
+          },
+          "seat_tolerance_px": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seat Tolerance Px"
+          },
+          "seat_baseline_y": {
+            "type": "number",
+            "title": "Seat Baseline Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "calib_version",
+          "danger_line",
+          "px_per_mm",
+          "seat_center",
+          "seat_tolerance_px",
+          "seat_baseline_y"
+        ],
+        "title": "StackCalib"
+      },
+      "StackHeightOutput": {
+        "properties": {
+          "crucibles": {
+            "items": {
+              "$ref": "#/components/schemas/Crucible"
+            },
+            "type": "array",
+            "title": "Crucibles"
+          },
+          "top_edge_y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Edge Y"
+          },
+          "seat_offset_px": {
+            "$ref": "#/components/schemas/SeatOffset"
+          },
+          "in_view": {
+            "type": "boolean",
+            "title": "In View"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crucibles",
+          "top_edge_y",
+          "seat_offset_px",
+          "in_view"
+        ],
+        "title": "StackHeightOutput"
+      },
+      "StackHeightResult": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "frame": {
+            "$ref": "#/components/schemas/FrameMeta"
+          },
+          "inference_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Ms"
+          },
+          "task": {
+            "type": "string",
+            "const": "stack_height",
+            "title": "Task"
+          },
+          "output": {
+            "$ref": "#/components/schemas/StackHeightOutput"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "frame",
+          "inference_ms",
+          "task",
+          "output"
+        ],
+        "title": "StackHeightResult"
+      },
+      "StackJudgement": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "too_tall",
+              "off_seat",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "tiers": {
+            "type": "integer",
+            "title": "Tiers"
+          },
+          "over_px": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Over Px"
+          },
+          "over_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Over Mm"
+          },
+          "height_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height Mm"
+          },
+          "seat_offset": {
+            "$ref": "#/components/schemas/SeatOffset"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "tiers",
+          "over_px",
+          "over_mm",
+          "height_mm",
+          "seat_offset",
+          "title",
+          "message"
+        ],
+        "title": "StackJudgement"
+      },
+      "Stage": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "dry",
+              "heat",
+              "cool",
+              "open"
+            ],
+            "title": "Kind"
+          },
+          "target_c": {
+            "type": "number",
+            "title": "Target C"
+          },
+          "rate_c_per_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate C Per Min"
+          },
+          "hold_min": {
+            "type": "number",
+            "title": "Hold Min",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "target_c"
+        ],
+        "title": "Stage"
+      },
+      "StartBody": {
+        "properties": {
+          "schedule_id": {
+            "type": "integer",
+            "title": "Schedule Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schedule_id"
+        ],
+        "title": "StartBody"
+      },
+      "StartResponse": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/FurnaceState"
+          },
+          "notice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "StartResponse"
+      },
+      "UpdateCheck": {
+        "properties": {
+          "latest": {
+            "type": "boolean",
+            "title": "Latest"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "latest",
+          "message"
+        ],
+        "title": "UpdateCheck"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Versions": {
+        "properties": {
+          "hardware": {
+            "type": "string",
+            "title": "Hardware"
+          },
+          "software": {
+            "type": "string",
+            "title": "Software"
+          },
+          "firmware": {
+            "type": "string",
+            "title": "Firmware"
+          },
+          "os": {
+            "type": "string",
+            "title": "Os"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hardware",
+          "software",
+          "firmware",
+          "os"
+        ],
+        "title": "Versions"
+      },
+      "VisionEvent": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "detection",
+              "quality",
+              "stack_height"
+            ],
+            "title": "Mode"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/DetectionResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QualityResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StackHeightResult"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "task",
+                  "mapping": {
+                    "detection": "#/components/schemas/DetectionResult",
+                    "quality": "#/components/schemas/QualityResult",
+                    "stack_height": "#/components/schemas/StackHeightResult"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "judgement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DetectionSummary"
+              },
+              {
+                "$ref": "#/components/schemas/QualityVerdict"
+              },
+              {
+                "$ref": "#/components/schemas/StackJudgement"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judgement"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "frame_id": {
+            "type": "string",
+            "title": "Frame Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "frame_id"
+        ],
+        "title": "VisionEvent"
+      },
+      "VisionMsg": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "vision",
+            "title": "Type",
+            "default": "vision"
+          },
+          "data": {
+            "$ref": "#/components/schemas/VisionEvent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "VisionMsg"
+      }
     }
   }
 }

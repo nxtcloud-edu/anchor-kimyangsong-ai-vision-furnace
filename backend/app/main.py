@@ -1,17 +1,67 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+import contextlib
+import time
+from collections.abc import Callable
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+
+from app.api import demo, furnace, schedules, settings, system, vision, ws
+from app.auth import BasicAuthMiddleware
+from app.config import AppConfig, load_config
+from app.runtime import Runtime
+
+__all__ = ["AppConfig", "create_app", "create_prod_app"]
 
 
-class AppConfig(BaseModel):
-    """Application configuration. Fields are added by later tasks."""
+def create_app(config: AppConfig | None = None, now: Callable[[], float] = time.monotonic) -> FastAPI:
+    config = config or AppConfig()
+    rt = Runtime(config, now)
 
+    @contextlib.asynccontextmanager
+    async def lifespan(app: FastAPI):
+        if config.start_loops:
+            rt.start_loops()
+        try:
+            yield
+        finally:
+            if config.start_loops:
+                await rt.stop_loops()
 
-def create_app(config: AppConfig | None = None) -> FastAPI:
-    app = FastAPI(title="AIVEX")
-    app.state.config = config or AppConfig()
+    app = FastAPI(title="AIVEX", lifespan=lifespan)
+    app.state.config = config
+    app.state.runtime = rt
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    for module in (furnace, schedules, settings, vision, system, demo):
+        app.include_router(module.router, prefix="/api")
+    app.include_router(ws.router)
+
+    if config.static_dir:
+        _mount_spa(app, Path(config.static_dir))
+    if config.basic_auth_user is not None and config.basic_auth_pass is not None:
+        app.add_middleware(
+            BasicAuthMiddleware, user=config.basic_auth_user, password=config.basic_auth_pass
+        )
     return app
+
+
+def _mount_spa(app: FastAPI, root: Path) -> None:
+    root = root.resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        if path.startswith("api/") or path == "api":
+            raise HTTPException(404, "Not Found")
+        target = (root / path).resolve()
+        if path and target.is_file() and root in target.parents:
+            return FileResponse(target)
+        return FileResponse(root / "index.html")
+
+
+def create_prod_app() -> FastAPI:
+    """uvicorn app.main:create_prod_app --factory"""
+    return create_app(load_config())

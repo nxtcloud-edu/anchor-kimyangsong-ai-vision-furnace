@@ -1,0 +1,6 @@
+db_url: sqlite:///./furnace.db
+vision:
+  detector: mock
+  quality: mock
+  stack_height: mock
+  options: {}
