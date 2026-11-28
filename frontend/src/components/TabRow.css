@@ -1,0 +1,35 @@
+.tabrow {
+  display: flex;
+  gap: 9px;
+  padding: 0 0 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabrow::-webkit-scrollbar {
+  display: none;
+}
+.tabrow__tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  width: 205px;
+  height: 71px;
+  padding-bottom: 3px;
+  border: 1px solid var(--border-tab);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.tabrow__tab[aria-current='page'] {
+  border: 2px solid var(--accent);
+  background: var(--surface-active);
+  color: var(--accent);
+}
+.tabrow__icon {
+  display: flex;
+}

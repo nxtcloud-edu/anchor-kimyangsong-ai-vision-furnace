@@ -1,0 +1,42 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  --stepper-h: 82px;
+}
+.stepper__btn {
+  flex: none;
+  width: 78px;
+  height: var(--stepper-h);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+}
+.stepper__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--stepper-h);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-input);
+  background: var(--input);
+  color: var(--text);
+  text-align: center;
+  font-size: 40px;
+  font-weight: 760;
+  outline: none;
+}
+.stepper__input:focus {
+  border-color: var(--accent);
+}
+.stepper__unit {
+  flex: none;
+  margin-left: 0;
+  color: var(--muted);
+  font-size: 26px;
+  font-weight: 700;
+}

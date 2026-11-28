@@ -1,0 +1,60 @@
+.modal-overlay {
+  position: fixed; /* fixed inside the transformed stage = covers the 1280×800 stage */
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+.modal {
+  width: 740px;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-modal);
+  border-radius: var(--radius-xl);
+  background: var(--modal);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 76px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+.modal__icon--warn {
+  color: var(--warn);
+}
+.modal__icon--info {
+  color: var(--accent);
+}
+.modal__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 740;
+}
+.modal__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 32px 28px;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1.4;
+}
+.modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid var(--border);
+}
+.modal__foot .btn {
+  min-width: 170px;
+  height: 72px;
+}

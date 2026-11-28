@@ -1,0 +1,89 @@
+/*
+ * Design tokens measured pixel-by-pixel from docs/reference/screens/*.png.
+ * The brief's first-pass estimates are noted in brackets; measured values win for fidelity.
+ */
+
+:root {
+  --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  /* surfaces */
+  --bg: #080c10; /* page background [#0B1118] */
+  --panel: #10161d; /* large outer panel, gradient to --panel-end */
+  --panel-end: #0d1319;
+  --card: #151b24; /* inner card [#111A23] */
+  --surface: #171f28; /* buttons, tabs, active top tab */
+  --surface-active: #09191d; /* selected tab fill (teal tint) */
+  --input: #090e14; /* stepper / text input well */
+  --modal: #111922;
+
+  /* lines */
+  --border: #2b3947; /* dividers, card & panel borders [#1E2A36] */
+  --border-tab: #465564; /* settings tab buttons */
+  --border-control: #536272; /* stepper −/+ buttons */
+  --border-input: #596878; /* input well (2px) */
+  --border-modal: #4c5b6b;
+
+  /* accents */
+  --accent: #24d2ca; /* teal [#2DD4BF] */
+  --accent-end: #0ea39d; /* primary button gradient end */
+  --accent-track: #087f7a; /* toggle on track */
+  --accent-track-border: #16b8b0;
+  --danger: #f05252; /* [#EF4444] */
+  --warn: #ffb23e; /* orange [#F59E0B] */
+  --ok: #36d399; /* green, "연결됨" [#22C55E] */
+
+  /* text */
+  --text: #f5f7f9; /* [#E6EDF3] */
+  --muted: #a7b2be; /* [#8B98A5] */
+
+  /* toggle off */
+  --toggle-off: #293541;
+  --toggle-off-border: #44505d;
+  --toggle-off-knob: #e9eef2;
+
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+
+  --topbar-h: 80px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

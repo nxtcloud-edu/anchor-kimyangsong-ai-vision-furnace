@@ -1,0 +1,11 @@
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.card--panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-end));
+}
+.card--inset {
+  background: var(--input);
+}
