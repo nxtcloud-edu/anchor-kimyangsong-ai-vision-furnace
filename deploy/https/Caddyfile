@@ -1,0 +1,5 @@
+# HTTPS reverse proxy for the API (and the same UI) — automatic Let's Encrypt certificate for API_HOST.
+{$API_HOST} {
+	encode gzip
+	reverse_proxy aivex:8000
+}

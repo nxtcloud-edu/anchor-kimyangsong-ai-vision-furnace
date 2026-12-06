@@ -1,5 +1,6 @@
 import type { DetectedObject, ModelInfo, SeatOffset, StackStatus } from '../../../api/types'
 import type { CountKey } from './colors'
+import { apiUrl } from '../../../api/base'
 
 /**
  * Display formatting for vision events. No judgement here: statuses, counts and verdicts come from
@@ -70,7 +71,7 @@ export function stackCaption(status: StackStatus, tiers: number): string {
   return '도가니 확인 필요'
 }
 
-export const frameUrl = (frameId: string) => `/api/vision/frames/${encodeURIComponent(frameId)}.jpg`
+export const frameUrl = (frameId: string) => apiUrl(`/vision/frames/${encodeURIComponent(frameId)}.jpg`)
 
 /** Panel card copy while there is no result yet, and under an error title. */
 export const BUSY_CARD = { title: '분석 중…', message: '카메라 영상을 AI 모델이 읽는 중입니다' }

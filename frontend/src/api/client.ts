@@ -1,3 +1,5 @@
+import { apiUrl } from './base'
+
 export class ApiError extends Error {
   readonly status: number
   readonly detail: string
@@ -25,7 +27,7 @@ async function errorDetail(res: Response): Promise<string> {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(apiUrl(path), {
     method,
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),

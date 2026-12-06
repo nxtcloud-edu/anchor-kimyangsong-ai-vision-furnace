@@ -22,6 +22,7 @@ class AppConfig(BaseSettings):
     basic_auth_user: str | None = None
     basic_auth_pass: str | None = None
     static_dir: Path | None = None
+    cors_origins: str = ""  # comma-separated origins allowed to call the API from another host (e.g. Amplify)
     start_loops: bool = True
 
     @model_validator(mode="after")

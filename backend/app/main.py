@@ -7,6 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
 from app.api import demo, furnace, schedules, settings, system, vision, ws
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.auth import BasicAuthMiddleware
 from app.config import AppConfig, load_config
 from app.runtime import Runtime
@@ -48,6 +50,9 @@ def create_app(config: AppConfig | None = None, now: Callable[[], float] = time.
         app.add_middleware(
             BasicAuthMiddleware, user=config.basic_auth_user, password=config.basic_auth_pass
         )
+    origins = [o.strip().rstrip("/") for o in config.cors_origins.split(",") if o.strip()]
+    if origins:  # added last = outermost, so preflights are answered before auth
+        app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
     return app
 
 

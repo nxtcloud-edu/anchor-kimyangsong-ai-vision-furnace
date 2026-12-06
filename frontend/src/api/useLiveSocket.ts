@@ -1,17 +1,14 @@
 import { useEffect } from 'react'
 import { useLive } from '../store/live'
 import type { WsMessage } from './types'
+import { wsUrl } from './base'
 
 const MAX_DELAY_MS = 10_000
 
 /** Reconnect delay for the n-th consecutive attempt: 1, 2, 4, 8, 10, 10… seconds. */
 export const backoffMs = (attempt: number) => Math.min(1000 * 2 ** attempt, MAX_DELAY_MS)
 
-function absoluteWsUrl(url: string): string {
-  if (/^wss?:\/\//.test(url)) return url
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  return `${proto}//${window.location.host}${url}`
-}
+const absoluteWsUrl = (url: string) => wsUrl(url)
 
 /** Keeps one WebSocket to the backend open, routing messages into the live store. */
 export function useLiveSocket(url = '/ws'): void {
