@@ -40,3 +40,29 @@ curl http://localhost:8000/api/health    # {"status":"ok"}
 ## 관리
 - 중지: `docker compose down` (데이터 유지) / 초기화: `docker compose down -v`
 - 로그: `docker compose logs -f`
+
+---
+
+## Amplify 구성 (화면은 Amplify, 서버는 EC2 + HTTPS)
+
+Amplify Hosting은 정적 화면만 호스팅하므로 Python 서버는 EC2에 두고 HTTPS(Caddy + Let's Encrypt)로 노출한다. 인증서용 호스트명은 도메인 등록 없이 `<IP를 -로 이은 값>.sslip.io`를 쓴다(고정 IP 필요: Elastic IP).
+
+### 서버 (EC2)
+`deploy/https/compose.yaml` + `deploy/https/Caddyfile`을 서버에 두고 `.env` 작성 후 실행:
+```bash
+API_HOST=18-207-22-52.sslip.io
+CORS_ORIGINS=https://main.<appId>.amplifyapp.com   # 화면 주소만 API 호출 허용
+DEMO_PANEL=1
+IMAGE_TAG=0.1.1
+```
+`docker compose up -d` → 보안 그룹 80(인증서 발급·리다이렉트)과 443 개방 필요.
+
+### 화면 (Amplify, Git 연결 없이 수동 배포)
+```bash
+cd frontend && VITE_API_BASE=https://18-207-22-52.sslip.io npm run build
+(cd dist && zip -qr ../ui.zip .)
+aws amplify create-deployment --app-id <appId> --branch-name main   # jobId, zipUploadUrl
+curl -H "Content-Type: application/zip" --upload-file ui.zip "<zipUploadUrl>"
+aws amplify start-deployment --app-id <appId> --branch-name main --job-id <jobId>
+```
+SPA 새로고침용 rewrite(확장자 없는 경로 → /index.html, 200)는 앱 생성 시 custom rule로 설정되어 있다.
